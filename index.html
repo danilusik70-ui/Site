@@ -52,6 +52,9 @@ header{position:sticky;top:0;z-index:5}.gate header{opacity:0;visibility:hidden}
 .srm .tm{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;font-size:16px}
 .srm .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .srm .ctl .btn{justify-content:center;min-width:64px;padding:8px 16px;background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.srm summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;gap:8px;margin-top:12px}.srm summary::before{content:'+';font-size:24px}.srm details[open] summary::before{content:'−'}
+.srm h4{margin:20px 0 8px;font-size:18px}.srm details p{margin:8px 0}.srm ol{padding-left:22px;margin:0}.srm li{margin-bottom:8px}
+.srm .tc{min-height:36px;padding:4px 10px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:700 16px 'Sofia Sans',Arial,sans-serif;cursor:pointer}.srm .ai{font-size:15px;opacity:.7}
 .srm .ctl .play{background:var(--ink);color:#fff;min-width:120px}
 </style></head><body>
 <div class="draft">Черновик. Жёлтым отмечено то, что нужно проверить или дополнить.</div>
@@ -175,7 +178,20 @@ document.fonts?.load(FONT,'ВЕСТЬ СЛАВЫ').then(size).catch(()=>{});
 
 }</script><script>{
 // Одна запись = одна строка. guest заполняется только для гостей
-const SERMONS=[{id:'2026-12-26',title:'Служение в Ашдоде',date:'26 декабря 2026',ref:'',guest:'',src:'audio/2026-12-26.mp3'}];
+const SERMONS=[{id:'2026-12-26',title:'Книга Ионы: время полноты',date:'26 декабря 2026',ref:'Иона, глава 3 и далее',
+parts:[[0,'Что такое «время полноты»: материальное изобилие и духовная наполненность. Начало разбора книги Ионы'],[900,'Покаяние Ниневии, характер Ионы, урок о сожалении Бога о городе и применение к общине']],
+theses:['Время полноты — это не время материального изобилия, а время наполненности сердец Господом. Нужда человека — в Господе.',
+'Это время, когда закладываются основы познания Господа и восстанавливаются отношения с Ним. Оно не заканчивается по календарю.',
+'История Ионы показывает необходимость проповеди: Ниневия покаялась после того, как Иона провозгласил слово Господа.',
+'Задача Господа — не уничтожить грешника, а исправить то, что подлежит исправлению. Судьи должны предлагать жизнь, а не только смерть.',
+'Пост, угодный Господу, — это не просто отказ от еды и питья, а дела праведности и обращение от злого пути.',
+'Во время полноты Господь собирает разбитых в целое, укрепляет опущенные руки и исправляет хромлющее.',
+'Не следует огорчаться о физическом, а следует огорчаться о духовном, которое не происходит, и молиться об умножении.'],
+terms:[['Время полноты','когда закладываются основы познания Господа, Он наполняет нас Духом и собирает вместе. Не время полных кошельков, а время сердец, наполненных Господом.'],
+['Пост, угодный Господу','отпустить заключённых и приложить силы к делам праведности, а не только отказаться от еды и питья.'],
+['Шалом','мир, благоденствие, цельность и нерушимость.'],
+['Цельность','когда Господь собирает человека из разбитого состояния в одно целое.'],
+['Различать правую руку и левую','различать добро и зло, то, что можно и что нельзя делать.']],guest:'',src:'audio/2026-12-26.mp3'}];
 // Пример без записи: три минуты тишины, чтобы попробовать кнопки
 const silence=sec=>{const r=8000,n=r*sec,b=new Uint8Array(44+n).fill(128),v=new DataView(b.buffer),s=(o,x)=>[...x].forEach((c,i)=>b[o+i]=c.charCodeAt(0));
 s(0,'RIFF');v.setUint32(4,36+n,true);s(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,r,true);v.setUint32(28,r,true);v.setUint16(32,1,true);v.setUint16(34,8,true);s(36,'data');v.setUint32(40,n,true);
@@ -198,6 +214,13 @@ const card=x=>{
   range.oninput=()=>a.currentTime=range.value;
   el.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>a.currentTime=Math.max(0,a.currentTime+ +b.dataset.j));
   q('.sp').onclick=e=>{const next={1:1.25,1.25:1.5,1.5:1}[a.playbackRate]||1;a.playbackRate=next;e.target.textContent=next+'×'};
+  if(x.theses){
+    const d=document.createElement('details'),add=(tag,text,to=d)=>{const n=document.createElement(tag);n.textContent=text;to.append(n);return n};
+    add('summary','Краткий конспект');
+    add('h4','По времени');x.parts.forEach(([s,text])=>{const p=add('p','');const b=add('button',mm(s),p);b.className='tc';b.onclick=()=>{a.currentTime=s;a.play().catch(()=>{})};p.append(' '+text)});
+    add('h4','Главные мысли');const ol=add('ol','');x.theses.forEach(s=>add('li',s,ol));
+    add('h4','Понятия');x.terms.forEach(([k,v])=>{const p=add('p','');add('strong',k,p);p.append(': '+v)});
+    add('p','Конспект составлен с помощью ИИ.').className='ai';el.append(d)}
   all.push(a);return el};
 document.getElementById('list').append(...SERMONS.map(card));
 document.getElementById('last').append(card(SERMONS[0]));
