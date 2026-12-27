@@ -56,7 +56,7 @@ header{position:sticky;top:0;z-index:5}.gate header{opacity:0;visibility:hidden}
 .srm h4{margin:20px 0 8px;font-size:18px}.srm details p{margin:8px 0}.srm ol{padding-left:22px;margin:0}.srm li{margin-bottom:8px}
 .srm .tc{min-height:36px;padding:4px 10px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:700 16px 'Sofia Sans',Arial,sans-serif;cursor:pointer}.srm .ai{font-size:15px;opacity:.7}
 .mini{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#fff;border-top:4px solid var(--red)}
-.mini a{font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}.mini .btn{min-height:44px;flex:none}body:has(.mini:not([hidden])){padding-bottom:64px}
+.mini .x{flex:none;width:44px;height:44px;border:0;background:none;color:#fff;font-size:32px;line-height:1;cursor:pointer}.mini .x[hidden]{display:none}.mini a{flex:1;font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}.mini .btn{min-height:44px;flex:none}body:has(.mini:not([hidden])){padding-bottom:64px}
 .srm .ctl .play{background:var(--ink);color:#fff;min-width:120px}
 </style></head><body>
 <div class="draft">Черновик. Жёлтым отмечено то, что нужно проверить или дополнить.</div>
@@ -202,10 +202,11 @@ const mm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const store={get:k=>{try{return +localStorage.getItem(k)||0}catch{return 0}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
 const audios={};
 const bar=document.createElement('div');bar.className='mini';bar.hidden=true;
-bar.innerHTML='<a href="#sermons"></a><button class="btn">Пауза</button>';document.body.append(bar);
+bar.innerHTML='<a href="#sermons"></a><button class="btn">Пауза</button><button class="x" aria-label="Закрыть панель" hidden>×</button>';document.body.append(bar);
 let cur=null;
-const sync=()=>{bar.lastChild.textContent=cur.paused?'Слушать':'Пауза'};
-bar.lastChild.onclick=()=>cur.paused?cur.play():cur.pause();
+const toggle=bar.children[1],close=bar.children[2];close.onclick=()=>bar.hidden=true;
+const sync=()=>{toggle.textContent=cur.paused?'Слушать':'Пауза';close.hidden=!cur.paused};
+toggle.onclick=()=>cur.paused?cur.play():cur.pause();
 const audioFor=x=>{
   if(audios[x.id])return audios[x.id];
   const a=audios[x.id]=new Audio(),key='pos-'+x.id;a.preload='metadata';
