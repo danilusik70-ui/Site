@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Весть Славы, Ашдод</title><meta name="robots" content="noindex">
+<meta name="claude:search" content="Черновик сайта христианской мессианской общины «Весть Славы» в Ашдоде на русском языке. Четыре раздела: главная, о церкви, встречи и контакты. Посетитель узнаёт время встреч, ближайшую дату и адрес. При прокрутке нарисованные ворота открываются, и взгляд проходит сквозь них на сайт; красный, чёрный, белый, крупные узкие буквы; жёлтым отмечено то, что ещё нужно уточнить. Сайт церкви, church website.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;700;800&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap" rel="stylesheet">
+<style>
+/* Палитра одна для светлой и тёмной темы: это плакат */
+:root{color-scheme:light;--red:#d63216;--ink:#17110f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.5 'Sofia Sans',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ul,blockquote{margin:0;padding:0}
+h1,h2,.big,.mt b,blockquote{font-family:'Sofia Sans Extra Condensed','Arial Narrow',sans-serif;font-weight:900;text-transform:uppercase;line-height:.88}
+h1{font-size:clamp(76px,13vw,184px);line-height:.82}h2{font-size:clamp(52px,7vw,96px)}h3{font-size:22px;line-height:1.25;font-weight:800}
+.big{font-size:clamp(64px,12vw,170px)}p{max-width:64ch}a{color:inherit}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.p{padding:clamp(44px,6vw,72px) clamp(20px,5vw,72px)}.red{background:var(--red);color:#fff}.ink{background:var(--ink);color:#fff}
+.draft{background:#ffe45c;padding:8px clamp(20px,5vw,72px);font-size:16px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 32px;padding:8px clamp(20px,5vw,72px)}
+.brand{font-weight:800;font-size:22px;text-decoration:none;padding-block:6px}
+nav{display:flex;flex-wrap:wrap;gap:0 clamp(14px,2.4vw,28px)}nav a{display:flex;align-items:center;min-height:44px;text-decoration:none;border-bottom:4px solid transparent}nav a:hover,nav a[aria-current]{border-color:var(--red)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 40px;align-items:end;padding-block:0}
+.hero>div{align-self:center;padding-block:44px 48px}.hero svg{display:block;width:100%;max-width:560px;margin:40px auto -1px}
+.sub{font-size:clamp(22px,2vw,28px);line-height:1.3;font-weight:700;margin-top:28px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;background:#fff;color:var(--ink);border:0;border-radius:0;font:700 18px/1.2 'Sofia Sans',Arial,sans-serif;text-decoration:none;cursor:pointer}.btn:hover,.btn.k{background:var(--ink);color:#fff}.btn.k:hover{background:var(--red)}
+.mt{border-top:8px solid var(--ink);display:grid;grid-template-columns:minmax(0,46fr) minmax(0,38fr) minmax(0,16fr);align-items:baseline;gap:0 24px;padding:18px 0 8px}
+.mt b{font-size:clamp(56px,11vw,150px);line-height:.9}.mt .r{color:var(--red)}.mt span{font-weight:700}
+.next{border-top:8px solid var(--ink);padding-top:18px;font-size:22px;max-width:none}
+blockquote{font-size:clamp(40px,5.6vw,80px);line-height:.95;max-width:17em}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px}.stack>*+*{margin-top:18px}.lead{font-size:clamp(20px,2vw,26px);line-height:1.4}
+.q{background:#ffe45c;color:var(--ink);padding:2px 8px;font-size:16px;font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.photo{min-height:300px;border:3px dashed var(--ink);display:grid;place-content:center;justify-items:center;text-align:center;gap:10px;padding:24px}
+.creed{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin-top:28px}.creed li{border-top:2px solid var(--ink);padding:18px 0 28px}.creed p{margin-top:6px}.creed p+p{color:var(--red);font-weight:700;font-size:16px}
+.facts{margin-top:28px}.facts>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:6px 32px;padding:18px 0;border-top:2px solid var(--ink)}.facts dt{font-weight:800;font-size:20px}
+footer{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between;border-top:8px solid var(--red)}footer.p{padding-block:36px}
+header{position:sticky;top:0;z-index:5}.gate header{opacity:0;visibility:hidden}
+/* Вход через ворота: .trip задаёт длину прокрутки, .stage стоит на месте, сайт (.peek) лежит под холстом */
+.trip{height:320vh;margin-top:calc(-1*var(--top,100px))}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#fff}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.peek{position:absolute;inset:0;display:flex;flex-direction:column}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 32px;padding:8px clamp(20px,5vw,72px)}
+.in{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;transform-origin:50% 45%}.in .row{justify-content:center}
+.cue,.skip{position:absolute;bottom:calc(100vh - 100svh + 20px)}.cue{left:clamp(20px,5vw,72px);right:clamp(20px,5vw,72px);color:#fff;pointer-events:none;text-shadow:0 1px 4px #000}.cue p{line-height:1.35}.skip{right:clamp(20px,5vw,72px);background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.still .trip{height:auto;margin-top:0}.still .stage{position:static;height:70vh}.still .stage canvas,.still .cue,.still .skip,.still .bar{display:none}
+[hidden]{display:none!important}
+@media(max-width:860px){.creed{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.hero,.g2,.creed,.facts>div{grid-template-columns:minmax(0,1fr)}.hero>div{padding-bottom:0}.hero svg{max-width:340px;margin-top:24px}.mt{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.mt span{grid-column:1/-1}}
+</style></head><body>
+<div class="draft">Черновик. Жёлтым отмечено то, что нужно проверить или дополнить.</div>
+<header class="ink"><a class="brand" href="#home">Весть Славы</a><nav aria-label="Разделы"><a href="#home">Главная</a><a href="#about">О церкви</a><a href="#meetings">Встречи</a><a href="#contacts">Контакты</a></nav></header>
+<main>
+<div data-view="home">
+<section class="trip" id="trip"><div class="stage">
+<div class="peek" id="peek"><div class="ink bar" aria-hidden="true"></div><div class="in"><h1>Двери открыты</h1><p class="sub">Церковь «Весть Славы» в&nbsp;Ашдоде<br>ха&#8209;Оргим,&nbsp;35</p><div class="row"><a class="btn k" href="#contacts">Как добраться</a></div></div></div>
+<canvas id="cv" role="img" aria-label="Закрытые массивные деревянные ворота в каменной арке. При прокрутке они открываются, за ними виден сайт"></canvas>
+<div class="cue" id="cue"><p><strong>Церковь в&nbsp;Ашдоде, ха&#8209;Оргим,&nbsp;35</strong><br>Листайте вниз</p></div></div></section>
+<section class="p"><div class="mt"><b>Суббота</b><b class="r">11:00</b><span>Собрание</span></div><div class="mt"><b>Среда</b><b class="r">18:00</b><span>Молитва</span></div><p class="next">Ближайшая встреча: <strong class="nx">по расписанию выше</strong></p></section>
+<section class="ink p"><blockquote>Поднимите, врата, верхи ваши, и&nbsp;поднимитесь, двери вечные, и&nbsp;войдет Царь славы!</blockquote><p style="margin-top:20px">Псалом 23:7</p></section>
+<section class="p g2"><div class="stack"><h2>Кто мы</h2><p class="lead">Мы поместная церковь в Ашдоде. Вместе с иерусалимской общиной «Царь Великой Славы» входим в движение «Кацир Рав», что значит «великая жатва».</p><a class="btn k" href="#about">О церкви</a></div><div class="photo"><strong>Место для фото общины</strong><span class="q">Нужна ваша фотография</span></div></section>
+</div>
+<div data-view="about">
+<section class="red p stack"><h1 class="big">О церкви</h1><p class="lead">Мы поместная церковь в Ашдоде, часть мессианского движения «Кацир Рав». Движение объединяет общины, которые верят в Иешуа (Иисуса) как Мессию и в особый Божий замысел об Израиле.</p></section>
+<section class="p g2"><div class="photo"><strong>Место для фото пастора</strong><span class="q">Нужна фотография</span></div><div class="stack"><h2>Пастор Максим</h2><p class="lead">Ведёт общину «Весть Славы» в Ашдоде. Встречи проходят на русском языке.</p><p><span class="q">Нужно дополнить: фамилия, если хотите её указать, и когда и как началась община. Хватит трёх или четырёх предложений</span></p></div></section>
+<section class="p" style="padding-top:0"><h2>Во что мы верим</h2><ul class="creed" id="creed"></ul></section>
+</div>
+<div data-view="meetings">
+<section class="red p"><h1 class="big">Встречи</h1></section>
+<section class="p"><div class="mt"><b>Суббота</b><b class="r">11:00</b><span>Собрание</span></div><div class="mt"><b>Среда</b><b class="r">18:00</b><span>Молитва</span></div><p class="next">Ближайшая встреча: <strong class="nx">по расписанию выше</strong></p></section>
+<section class="p" style="padding-top:0"><h2>Вы впервые?</h2><dl class="facts">
+<div><dt>Куда приходить</dt><dd>Ашдод, ха&#8209;Оргим, 35. 9-й&nbsp;этаж</dd></div>
+<div><dt>На каком языке встречи</dt><dd>На русском</dd></div>
+<div><dt>Можно ли с детьми</dt><dd><span class="q">нужно дополнить</span></dd></div>
+<div><dt>Сколько длится встреча</dt><dd><span class="q">нужно дополнить</span></dd></div>
+<div><dt>Где оставить машину</dt><dd><span class="q">нужно дополнить</span></dd></div></dl></section>
+</div>
+<div data-view="contacts">
+<section class="red p"><h1 class="big">ха&#8209;Оргим,&nbsp;35</h1><p class="sub">Ашдод, 9-й&nbsp;этаж</p><p class="sub" lang="he" style="margin-top:8px"><bdi dir="rtl">האורגים 35, אשדוד</bdi></p><div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=%D7%94%D7%90%D7%95%D7%A8%D7%92%D7%99%D7%9D%2035%20%D7%90%D7%A9%D7%93%D7%95%D7%93">Google Карты</a><a class="btn" href="https://waze.com/ul?q=%D7%94%D7%90%D7%95%D7%A8%D7%92%D7%99%D7%9D%2035%20%D7%90%D7%A9%D7%93%D7%95%D7%93">Waze</a><button class="btn" id="cp">Скопировать адрес на иврите</button></div></section>
+<section class="p"><h2>Связаться с нами</h2><dl class="facts">
+<div><dt>Сообщения на телефон</dt><dd>—</dd></div>
+<div><dt>Почта</dt><dd>—</dd></div>
+<div><dt>Соцсети ашдодской общины</dt><dd><span class="q">пришлите ссылки, если есть</span></dd></div>
+<div><dt>Община в Иерусалиме</dt><dd><a href="https://kggj.org">kggj.org</a></dd></div></dl></section>
+</div>
+</main>
+<footer class="ink p"><p><strong>Весть Славы</strong><br>Ашдод, ха&#8209;Оргим, 35</p><p>Суббота, 11:00<br>Среда, 18:00, молитва</p><p>Движение «Кацир Рав»<br><a href="https://kggj.org">Община в Иерусалиме</a></p></footer>
+<script>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#creed').innerHTML=[['Бог Отец','Единый Бог, Творец всего видимого и невидимого.','Втор. 6:4; Евр. 11:3'],['Иешуа Мессия','Сын Божий, Слово, ставшее плотью. Он умер за нас, воскрес на третий день и вернётся.','Ин. 1:1–14; Деян. 1:9–11'],['Дух Святой','Излился в Иерусалиме в день Шавуот. Он утешает, учит и наставляет.','Ин. 14:16–17; Деян. 2:1–4'],['Слово Божье','Писание богодухновенно, истинно и не нуждается в исправлении.','2 Тим. 3:16; 2 Пет. 1:19–21'],['Искупление','Все согрешили. Примирение с Богом даёт Кровь Иешуа.','Рим. 3:23; Ис. 53:6'],['Спасение','Оно только в имени Иешуа, которое выше всякого имени.','Деян. 4:12; Флп. 2:9–11'],['Служение','Бог даёт Церкви апостолов, пророков, евангелистов, пастырей и учителей.','Еф. 4:11–16'],['Поместная церковь','Глава Церкви — Христос. Каждый верующий призван быть частью общины и служить своими дарами.','Евр. 10:24–25; Еф. 1:17–23'],['Любовь','По любви друг к другу узнают учеников Мессии.','Ин. 13:34–35']].map(([a,b,c])=>`<li><h3>${a}</h3><p>${b}</p><p>${c}</p></li>`).join('');
+// Ближайшая встреча по времени Израиля
+const next=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Jerusalem',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,+x.value]));
+for(let i=0;i<8;i++){const d=new Date(Date.UTC(p.year,p.month-1,p.day+i)),h={6:11,3:18}[d.getUTCDay()];if(h&&(i||p.hour<h))return d.toLocaleDateString('ru',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})+`, ${h}:00`}};
+const tick=()=>$$('.nx').forEach(e=>e.textContent=next());tick();setInterval(tick,60000);
+const show=()=>{const v=$$('[data-view]'),n=v.some(e=>e.dataset.view===location.hash.slice(1))?location.hash.slice(1):'home';v.forEach(e=>e.hidden=e.dataset.view!==n);$$('nav a').forEach(a=>a.hash==='#'+n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
+addEventListener('hashchange',show);show();
+$('#cp').onclick=async e=>{try{await navigator.clipboard.writeText('האורגים 35, אשדוד');e.target.textContent='Адрес скопирован'}catch{e.target.textContent='Не вышло, выделите адрес выше'}};
+
+// ---- Ворота ----
+// Мир: x вправо, y вверх от земли, z на зрителя; стена стоит в плоскости z=0
+const STONES=[[[138.6,285.5],[138.4,291.5],[137.9,297.5],[137.2,303.5],[136.2,309.5],[135.0,315.4],[133.4,321.2],[180.5,334.4],[182.5,326.5],[184.2,318.5],[185.5,310.5],[186.5,302.4],[187.2,294.2],[187.4,286.0]],[[132.5,324.4],[130.6,330.2],[128.5,335.8],[126.1,341.4],[123.4,346.8],[120.6,352.1],[117.5,357.3],[158.9,383.2],[163.1,376.2],[166.9,369.0],[170.5,361.7],[173.7,354.2],[176.6,346.5],[179.2,338.8]],[[115.7,360.1],[112.3,365.1],[108.6,369.9],[104.7,374.6],[100.7,379.0],[96.4,383.3],[92.0,387.5],[124.4,424.0],[130.4,418.4],[136.2,412.6],[141.7,406.5],[146.9,400.3],[151.8,393.7],[156.5,387.0]],[[89.5,389.6],[84.8,393.4],[79.9,397.0],[74.9,400.4],[69.8,403.6],[64.5,406.5],[59.1,409.2],[79.9,453.4],[87.2,449.7],[94.4,445.8],[101.3,441.5],[108.1,436.9],[114.7,432.1],[121.0,426.9]],[[56.1,410.6],[50.5,412.9],[44.8,415.0],[39.0,416.8],[33.2,418.4],[27.3,419.7],[21.4,420.7],[28.9,469.0],[36.9,467.6],[44.9,465.8],[52.8,463.6],[60.6,461.2],[68.3,458.4],[75.8,455.2]],[[18.1,421.2],[12.1,421.9],[6.0,422.3],[0.0,422.4],[-6.0,422.3],[-12.1,421.9],[-18.1,421.2],[-26.7,486.7],[-17.8,487.6],[-8.9,488.2],[0.0,488.4],[8.9,488.2],[17.8,487.6],[26.7,486.7]],[[-21.4,420.7],[-27.3,419.7],[-33.2,418.4],[-39.0,416.8],[-44.8,415.0],[-50.5,412.9],[-56.1,410.6],[-75.8,455.2],[-68.3,458.4],[-60.6,461.2],[-52.8,463.6],[-44.9,465.8],[-36.9,467.6],[-28.9,469.0]],[[-59.1,409.2],[-64.5,406.5],[-69.8,403.6],[-74.9,400.4],[-79.9,397.0],[-84.8,393.4],[-89.5,389.6],[-121.0,426.9],[-114.7,432.1],[-108.1,436.9],[-101.3,441.5],[-94.4,445.8],[-87.2,449.7],[-79.9,453.4]],[[-92.0,387.5],[-96.4,383.3],[-100.7,379.0],[-104.7,374.6],[-108.6,369.9],[-112.3,365.1],[-115.7,360.1],[-156.5,387.0],[-151.8,393.7],[-146.9,400.3],[-141.7,406.5],[-136.2,412.6],[-130.4,418.4],[-124.4,424.0]],[[-117.5,357.3],[-120.6,352.1],[-123.4,346.8],[-126.1,341.4],[-128.5,335.8],[-130.6,330.2],[-132.5,324.4],[-179.2,338.8],[-176.6,346.5],[-173.7,354.2],[-170.5,361.7],[-166.9,369.0],[-163.1,376.2],[-158.9,383.2]],[[-133.4,321.2],[-135.0,315.4],[-136.2,309.5],[-137.2,303.5],[-137.9,297.5],[-138.4,291.5],[-138.6,285.5],[-187.4,286.0],[-187.2,294.2],[-186.5,302.4],[-185.5,310.5],[-184.2,318.5],[-182.5,326.5],[-180.5,334.4]],[[-138.6,1.6],[-138.6,55.2],[-203.3,55.2],[-203.3,1.6]],[[-138.6,58.3],[-138.6,111.9],[-187.4,111.9],[-187.4,58.3]],[[-138.6,115.1],[-138.6,168.7],[-203.3,168.7],[-203.3,115.1]],[[-138.6,171.9],[-138.6,225.5],[-187.4,225.5],[-187.4,171.9]],[[-138.6,228.6],[-138.6,282.2],[-203.3,282.2],[-203.3,228.6]],[[138.6,1.6],[138.6,55.2],[203.3,55.2],[203.3,1.6]],[[138.6,58.3],[138.6,111.9],[187.4,111.9],[187.4,58.3]],[[138.6,115.1],[138.6,168.7],[203.3,168.7],[203.3,115.1]],[[138.6,171.9],[138.6,225.5],[187.4,225.5],[187.4,171.9]],[[138.6,228.6],[138.6,282.2],[203.3,282.2],[203.3,228.6]]],RIM=[[[-138.6,0.0],[138.6,0.0],[138.6,283.8],[138.2,294.7],[136.9,305.5],[134.8,316.2],[131.8,326.6],[128.0,336.8],[123.5,346.7],[118.2,356.2],[112.1,365.3],[105.4,373.8],[98.0,381.8],[90.0,389.2],[81.5,395.9],[72.4,402.0],[62.9,407.3],[53.0,411.8],[42.8,415.6],[32.4,418.6],[21.7,420.7],[10.9,422.0],[0.0,422.4],[-10.9,422.0],[-21.7,420.7],[-32.4,418.6],[-42.8,415.6],[-53.0,411.8],[-62.9,407.3],[-72.4,402.0],[-81.5,395.9],[-90.0,389.2],[-98.0,381.8],[-105.4,373.8],[-112.1,365.3],[-118.2,356.2],[-123.5,346.7],[-128.0,336.8],[-131.8,326.6],[-134.8,316.2],[-136.9,305.5],[-138.2,294.7],[-138.6,283.8]]];
+$('.bar').innerHTML=$('header').innerHTML;$$('.bar a').forEach(a=>a.tabIndex=-1);
+const cv=$('#cv'),cx=cv.getContext('2d'),trip=$('#trip'),R=132,D=44,NEAR=12,Z0=900;
+const RED='#d63216',INK='#17110f',EDGE='#4a2a22',PLANK='#5b2a20';
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;document.documentElement.classList.toggle('still',still);
+let SP=284,arch=[],LEAF=[],stones=[],rim=[],W=0,H=0,s0=1,gy=0,fs=100,f=900,Z=Z0,hy=0,cur=0,raf=0,Z1=10;const EYE=170,FONT="900 100px 'Sofia Sans Extra Condensed','Arial Narrow',sans-serif";
+const clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>x*x*(3-2*x),seg=(p,a,b)=>clamp((p-a)/(b-a));
+const poly=(pts,col)=>{ // обрезаем то, что уже позади камеры, и проецируем
+  const m=Z-NEAR,o=[];
+  for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length],ia=a[2]<=m,ib=b[2]<=m;if(ia)o.push(a);if(ia!==ib){const k=(m-a[2])/(b[2]-a[2]);o.push([a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,m])}}
+  if(o.length<3)return;cx.fillStyle=col;cx.beginPath();for(const[x,y,z]of o){const k=f/(Z-z);cx.lineTo(W/2+x*k,hy-(y-EYE)*k)}cx.fill()};
+const flat=(p,z)=>p.map(([x,y])=>[x,y,z]);
+const shape=()=>{
+  arch=[[-R,-2]];for(let i=0;i<=40;i++){const a=Math.PI*(1-i/40);arch.push([R*Math.cos(a),SP+R*Math.sin(a)])}arch.push([R,-2]);
+  LEAF=[[0,0]];for(let i=0;i<=20;i++){const a=Math.PI/2*i/20;LEAF.push([R-R*Math.cos(a),SP+R*Math.sin(a)])}LEAF.push([R,0]);
+  const fit=a=>a.map(q=>q.map(([x,y])=>[x,y<=284?y*SP/284:y+SP-284]));stones=fit(STONES);rim=fit(RIM)};
+const top=u=>SP+Math.sqrt(R*R-(R-u)**2);
+const ring=(u,h,r)=>Array.from({length:18},(_,i)=>[u+r*Math.cos(i*Math.PI/9),h+r*Math.sin(i*Math.PI/9)]);
+const leaf=(side,th)=>{
+  const c=Math.cos(th),s=Math.sin(th),at=([u,h],t)=>[side*(R-u*c+t*s),h,u*s+t*c],T=-11;
+  const front=-R*s+Z*c>0,near=front?0:T,far=front?T:0,out=front?.6:T-.6,face=(p,col)=>poly(p.map(q=>at(q,out)),col);
+  poly(LEAF.map(q=>at(q,far)),EDGE);
+  poly([at([R,0],0),at([R,SP+R],0),at([R,SP+R],T),at([R,0],T)],EDGE);
+  poly(LEAF.map(q=>at(q,near)),INK);
+  for(const u of[26,53,79,105])face([[u-1.2,2],[u+1.2,2],[u+1.2,top(u)-3],[u-1.2,top(u)-3]],PLANK);
+  for(const h0 of[69,174,279]){const h=h0*(SP+R)/416;face([[0,h-9],[106,h-9],[116,h],[106,h+9],[0,h+9]],RED);for(const u of[10,32,54,76,98])face(ring(u,h,2.8),INK)}
+  if(front){face(ring(118,122*(SP+R)/416,11),RED);face(ring(118,122*(SP+R)/416,7),INK)}
+};
+const hole=pts=>{cx.globalCompositeOperation='destination-out';poly(pts,'#000');cx.globalCompositeOperation='source-over'};
+const draw=p=>{
+  const o=ease(seg(p,.02,.54)),go=seg(p,.15,.94)**1.7,th=o*2.05;
+  Z=Z0+(Z1-Z0)*go;f=s0*Z0;const y0=gy-EYE*s0;hy=y0+(H*.55-y0)*go;
+  cx.clearRect(0,0,W,H);
+  if(go<1){
+    cx.fillStyle=RED;cx.fillRect(0,0,W,H);
+    for(const q of stones)poly(flat(q,0),'#8f1f0d');for(const q of rim)poly(flat(q,0),'#5e1206');
+    const g=th<Math.PI/2?R*(1-Math.cos(th)):R;
+    if(g>.3){poly([[-g,0,-4],[g,0,-4],[g*2.3,0,Z0],[-g*2.3,0,Z0]],'#fff');hole(flat(arch,-D));hole([[-R,0,-D],[R,0,-D],[R,0,3],[-R,0,3]])}
+    leaf(-1,th);leaf(1,th);
+    const al=1-seg(p,.02,.09);if(al>0){const k=f/Z;cx.save();cx.globalAlpha=al;cx.translate(W/2,hy-((SP+R)*.545-EYE)*k);cx.scale(k*fs/100,k*fs/100);cx.font=FONT;cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#fff';cx.fillText('ВЕСТЬ СЛАВЫ',0,0);cx.restore()}
+  }
+  $('.in').style.transform=still?'':`scale(${.85+.15*go})`;
+  cv.style.pointerEvents=go===1?'none':'auto';
+  document.documentElement.classList.toggle('gate',!still&&go<1&&!trip.closest('[hidden]'));
+  $('#cue').style.opacity=1-seg(p,.02,.09)
+};
+const goal=()=>still?.2:clamp(-trip.getBoundingClientRect().top/(trip.offsetHeight-H||1));
+const step=()=>{raf=0;if(!W)return;const g=goal();cur+=(g-cur)*.22;cur=Math.min(g+.04,Math.max(g-.04,cur)); /* плавно, но без отставания */
+  if(Math.abs(g-cur)<.0004)cur=g;draw(cur);if(cur!==g)raf=requestAnimationFrame(step)};
+const wake=()=>{if(!raf&&!trip.closest('[hidden]'))raf=requestAnimationFrame(step)};
+const size=()=>{
+  const st=cv.parentElement;if(!st.clientWidth)return;
+  const bar=$('.draft').offsetHeight+$('header').offsetHeight;document.documentElement.style.setProperty('--top',bar+'px');
+  W=st.clientWidth;H=st.clientHeight;const d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+  s0=Math.min(W*.98/(2*R),H*.9/416);SP=Math.max(284,Math.min(400,H*.88/s0-R));s0=Math.min(s0,H*.9/(SP+R));gy=H*.97;shape();
+  cx.font=FONT;fs=2*R*.84/(cx.measureText('ВЕСТЬ СЛАВЫ').width/100);
+  // где остановить камеру: свет из проёма уже закрыл весь экран
+  for(Z1=Z0;Z1>10;Z1-=4){const k=s0*Z0/(Z1+D),x=W/2/k,y=EYE+H*.55/k-SP;if(x<R&&(y<0||x*x+y*y<R*R))break}
+  cur=goal();draw(cur)
+};
+addEventListener('scroll',wake,{passive:true});addEventListener('hashchange',()=>{if(trip.closest('[hidden]'))document.documentElement.classList.remove('gate');else size()});
+new ResizeObserver(size).observe(cv.parentElement);size();
+document.fonts?.load(FONT,'ВЕСТЬ СЛАВЫ').then(size).catch(()=>{});
+
+}</script></body></html>
