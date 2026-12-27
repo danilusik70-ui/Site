@@ -55,6 +55,8 @@ header{position:sticky;top:0;z-index:5}.gate header{opacity:0;visibility:hidden}
 .srm summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;gap:8px;margin-top:12px}.srm summary::before{content:'+';font-size:24px}.srm details[open] summary::before{content:'−'}
 .srm h4{margin:20px 0 8px;font-size:18px}.srm details p{margin:8px 0}.srm ol{padding-left:22px;margin:0}.srm li{margin-bottom:8px}
 .srm .tc{min-height:36px;padding:4px 10px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:700 16px 'Sofia Sans',Arial,sans-serif;cursor:pointer}.srm .ai{font-size:15px;opacity:.7}
+.mini{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#fff;border-top:4px solid var(--red)}
+.mini a{font-weight:700;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}.mini .btn{min-height:44px;flex:none}body:has(.mini:not([hidden])){padding-bottom:64px}
 .srm .ctl .play{background:var(--ink);color:#fff;min-width:120px}
 </style></head><body>
 <div class="draft">Черновик. Жёлтым отмечено то, что нужно проверить или дополнить.</div>
@@ -198,22 +200,39 @@ s(0,'RIFF');v.setUint32(4,36+n,true);s(8,'WAVEfmt ');v.setUint32(16,16,true);v.s
 return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))};
 const mm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const store={get:k=>{try{return +localStorage.getItem(k)||0}catch{return 0}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
-const all=[];
+const audios={};
+const bar=document.createElement('div');bar.className='mini';bar.hidden=true;
+bar.innerHTML='<a href="#sermons"></a><button class="btn">Пауза</button>';document.body.append(bar);
+let cur=null;
+const sync=()=>{bar.lastChild.textContent=cur.paused?'Слушать':'Пауза'};
+bar.lastChild.onclick=()=>cur.paused?cur.play():cur.pause();
+const audioFor=x=>{
+  if(audios[x.id])return audios[x.id];
+  const a=audios[x.id]=new Audio(),key='pos-'+x.id;a.preload='metadata';
+  a.addEventListener('loadedmetadata',()=>{const p=store.get(key);if(p<a.duration-5)a.currentTime=p},{once:true});
+  a.addEventListener('timeupdate',()=>{if(a.currentTime>0)store.set(key,a.currentTime)});
+  a.addEventListener('play',()=>{Object.values(audios).forEach(o=>o!==a&&o.pause());cur=a;bar.hidden=false;bar.firstChild.textContent=x.title;sync();
+    const m=navigator.mediaSession;if(!m)return;
+    m.metadata=new MediaMetadata({title:x.title,artist:'Весть Славы, Ашдод'});
+    const jump=s=>a.currentTime=Math.max(0,a.currentTime+s);
+    for(const[k,f]of[['play',()=>a.play()],['pause',()=>a.pause()],['seekbackward',()=>jump(-15)],['seekforward',()=>jump(15)],['seekto',d=>a.currentTime=d.seekTime]])try{m.setActionHandler(k,f)}catch{}});
+  a.addEventListener('pause',sync);
+  a.src=x.src||silence(180);return a};
 const card=x=>{
   const el=document.createElement('article');el.className='srm';
-  el.innerHTML='<h3></h3><p class="meta"></p><p class="note"></p><audio preload="metadata"></audio><input type="range" min="0" max="0" step="1" value="0" aria-label="Перемотка"><div class="tm"><span>0:00</span><span>0:00</span></div><div class="ctl"><button class="btn play">Слушать</button><button class="btn" data-j="-15">−15 с</button><button class="btn" data-j="15">+15 с</button><button class="btn sp">1×</button></div><div class="ctl"><a class="btn dl">Скачать</a><a class="btn wa">Отправить в WhatsApp</a></div>';
-  const q=s=>el.querySelector(s),a=q('audio'),range=q('input'),play=q('.play'),key='pos-'+x.id;
+  el.innerHTML='<h3></h3><p class="meta"></p><p class="note"></p><input type="range" min="0" max="0" step="1" value="0" aria-label="Перемотка"><div class="tm"><span>0:00</span><span>0:00</span></div><div class="ctl"><button class="btn play">Слушать</button><button class="btn" data-j="-15">−15 с</button><button class="btn" data-j="15">+15 с</button><button class="btn sp">1×</button></div><div class="ctl"><a class="btn dl">Скачать</a><a class="btn wa">Отправить в WhatsApp</a></div>';
+  const q=s=>el.querySelector(s),a=audioFor(x),range=q('input'),play=q('.play'),key='pos-'+x.id;
   q('h3').textContent=x.title;q('.meta').textContent=[x.date,x.ref,x.guest&&'Гость: '+x.guest].filter(Boolean).join(' · ');
   if(x.src)q('.note').remove();else{q('.note').innerHTML='<span class="q">Пример: вместо записи тишина</span>'}
-  a.src=x.src||silence(180);q('.dl').href=a.src;q('.dl').download=x.id+(x.src?'.mp3':'.wav');
+  q('.dl').href=a.src;q('.dl').download=x.id+(x.src?'.mp3':'.wav');
   q('.wa').href='https://wa.me/?text='+encodeURIComponent(x.title+' https://tidingsofglory.xyz/#sermons');
-  a.onloadedmetadata=()=>{range.max=Math.floor(a.duration);q('.tm span+span').textContent=mm(a.duration);const p=store.get(key);if(p<a.duration-5)a.currentTime=p};
-  a.ontimeupdate=()=>{range.value=a.currentTime;q('.tm span').textContent=mm(a.currentTime);if(a.currentTime>0)store.set(key,a.currentTime)};
-  a.onplay=()=>{all.forEach(o=>o!==a&&o.pause());play.textContent='Пауза'};a.onpause=()=>play.textContent='Слушать';
+  const meta=()=>{range.max=Math.floor(a.duration);q('.tm span+span').textContent=mm(a.duration)};a.addEventListener('loadedmetadata',meta);if(a.readyState)meta();
+  a.addEventListener('timeupdate',()=>{range.value=a.currentTime;q('.tm span').textContent=mm(a.currentTime)});
+  a.addEventListener('play',()=>play.textContent='Пауза');a.addEventListener('pause',()=>play.textContent='Слушать');
   play.onclick=()=>a.paused?a.play().catch(()=>{}):a.pause();
   range.oninput=()=>a.currentTime=range.value;
   el.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>a.currentTime=Math.max(0,a.currentTime+ +b.dataset.j));
-  q('.sp').onclick=e=>{const next={1:1.25,1.25:1.5,1.5:1}[a.playbackRate]||1;a.playbackRate=next;e.target.textContent=next+'×'};
+  q('.sp').onclick=e=>{const next={1:1.25,1.25:1.5,1.5:1}[a.playbackRate]||1;a.playbackRate=next};a.addEventListener('ratechange',()=>q('.sp').textContent=a.playbackRate+'×');
   if(x.theses){
     const d=document.createElement('details'),add=(tag,text,to=d)=>{const n=document.createElement(tag);n.textContent=text;to.append(n);return n};
     add('summary','Краткий конспект');
@@ -221,8 +240,8 @@ const card=x=>{
     add('h4','Главные мысли');const ol=add('ol','');x.theses.forEach(s=>add('li',s,ol));
     add('h4','Понятия');x.terms.forEach(([k,v])=>{const p=add('p','');add('strong',k,p);p.append(': '+v)});
     add('p','Конспект составлен с помощью ИИ.').className='ai';el.append(d)}
-  all.push(a);return el};
+  return el};
 document.getElementById('list').append(...SERMONS.map(card));
 document.getElementById('last').append(card(SERMONS[0]));
-addEventListener('hashchange',()=>all.forEach(a=>a.pause()));
+
 }</script></body></html>
