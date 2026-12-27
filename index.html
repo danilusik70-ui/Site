@@ -45,9 +45,17 @@ header{position:sticky;top:0;z-index:5}.gate header{opacity:0;visibility:hidden}
 [hidden]{display:none!important}
 @media(max-width:860px){.creed{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.hero,.g2,.creed,.facts>div{grid-template-columns:minmax(0,1fr)}.hero>div{padding-bottom:0}.hero svg{max-width:340px;margin-top:24px}.mt{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.mt span{grid-column:1/-1}}
+</style><style>
+.srm{border-top:8px solid var(--ink);padding:20px 0 28px;margin-top:20px;max-width:720px}
+.srm h3{font-size:26px}.srm .meta{font-weight:700;color:var(--red)}
+.srm input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0}
+.srm .tm{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;font-size:16px}
+.srm .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.srm .ctl .btn{justify-content:center;min-width:64px;padding:8px 16px;background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.srm .ctl .play{background:var(--ink);color:#fff;min-width:120px}
 </style></head><body>
 <div class="draft">Черновик. Жёлтым отмечено то, что нужно проверить или дополнить.</div>
-<header class="ink"><a class="brand" href="#home">Весть Славы</a><nav aria-label="Разделы"><a href="#home">Главная</a><a href="#about">О церкви</a><a href="#meetings">Встречи</a><a href="#contacts">Контакты</a></nav></header>
+<header class="ink"><a class="brand" href="#home">Весть Славы</a><nav aria-label="Разделы"><a href="#home">Главная</a><a href="#about">О церкви</a><a href="#sermons">Проповеди</a><a href="#meetings">Встречи</a><a href="#contacts">Контакты</a></nav></header>
 <main>
 <div data-view="home">
 <section class="trip" id="trip"><div class="stage">
@@ -55,6 +63,7 @@ header{position:sticky;top:0;z-index:5}.gate header{opacity:0;visibility:hidden}
 <canvas id="cv" role="img" aria-label="Закрытые массивные деревянные ворота в каменной арке. При прокрутке они открываются, за ними виден сайт"></canvas>
 <div class="cue" id="cue"><p><strong>Церковь в&nbsp;Ашдоде, ха&#8209;Оргим,&nbsp;35</strong><br>Листайте вниз</p></div></div></section>
 <section class="p"><div class="mt"><b>Суббота</b><b class="r">11:00</b><span>Собрание</span></div><div class="mt"><b>Среда</b><b class="r">18:00</b><span>Молитва</span></div><p class="next">Ближайшая встреча: <strong class="nx">по расписанию выше</strong></p></section>
+<section class="p" style="padding-top:0"><h2>Последняя проповедь</h2><div id="last"></div><div class="row"><a class="btn k" href="#sermons">Все проповеди</a></div></section>
 <section class="ink p"><blockquote>Поднимите, врата, верхи ваши, и&nbsp;поднимитесь, двери вечные, и&nbsp;войдет Царь славы!</blockquote><p style="margin-top:20px">Псалом 23:7</p></section>
 <section class="p g2"><div class="stack"><h2>Кто мы</h2><p class="lead">Мы поместная церковь в Ашдоде. Вместе с иерусалимской общиной «Царь Великой Славы» входим в движение «Кацир Рав», что значит «великая жатва».</p><a class="btn k" href="#about">О церкви</a></div><div class="photo"><strong>Место для фото общины</strong><span class="q">Нужна ваша фотография</span></div></section>
 </div>
@@ -62,6 +71,10 @@ header{position:sticky;top:0;z-index:5}.gate header{opacity:0;visibility:hidden}
 <section class="red p stack"><h1 class="big">О церкви</h1><p class="lead">Мы поместная церковь в Ашдоде, часть мессианского движения «Кацир Рав». Движение объединяет общины, которые верят в Иешуа (Иисуса) как Мессию и в особый Божий замысел об Израиле.</p></section>
 <section class="p g2"><div class="photo"><strong>Место для фото пастора</strong><span class="q">Нужна фотография</span></div><div class="stack"><h2>Пастор Максим</h2><p class="lead">Ведёт общину «Весть Славы» в Ашдоде. Встречи проходят на русском языке.</p><p><span class="q">Нужно дополнить: фамилия, если хотите её указать, и когда и как началась община. Хватит трёх или четырёх предложений</span></p></div></section>
 <section class="p" style="padding-top:0"><h2>Во что мы верим</h2><ul class="creed" id="creed"></ul></section>
+</div>
+<div data-view="sermons">
+<section class="red p"><h1 class="big">Проповеди</h1></section>
+<section class="p" id="list"></section>
 </div>
 <div data-view="meetings">
 <section class="red p"><h1 class="big">Встречи</h1></section>
@@ -160,4 +173,33 @@ addEventListener('scroll',wake,{passive:true});addEventListener('hashchange',()=
 new ResizeObserver(size).observe(cv.parentElement);size();
 document.fonts?.load(FONT,'ВЕСТЬ СЛАВЫ').then(size).catch(()=>{});
 
+}</script><script>{
+// Одна запись = одна строка. guest заполняется только для гостей
+const SERMONS=[{id:'2026-12-26',title:'Служение в Ашдоде',date:'26 декабря 2026',ref:'',guest:'',src:'audio/2026-12-26.mp3'}];
+// Пример без записи: три минуты тишины, чтобы попробовать кнопки
+const silence=sec=>{const r=8000,n=r*sec,b=new Uint8Array(44+n).fill(128),v=new DataView(b.buffer),s=(o,x)=>[...x].forEach((c,i)=>b[o+i]=c.charCodeAt(0));
+s(0,'RIFF');v.setUint32(4,36+n,true);s(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,r,true);v.setUint32(28,r,true);v.setUint16(32,1,true);v.setUint16(34,8,true);s(36,'data');v.setUint32(40,n,true);
+return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))};
+const mm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const store={get:k=>{try{return +localStorage.getItem(k)||0}catch{return 0}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+const all=[];
+const card=x=>{
+  const el=document.createElement('article');el.className='srm';
+  el.innerHTML='<h3></h3><p class="meta"></p><p class="note"></p><audio preload="metadata"></audio><input type="range" min="0" max="0" step="1" value="0" aria-label="Перемотка"><div class="tm"><span>0:00</span><span>0:00</span></div><div class="ctl"><button class="btn play">Слушать</button><button class="btn" data-j="-15">−15 с</button><button class="btn" data-j="15">+15 с</button><button class="btn sp">1×</button></div><div class="ctl"><a class="btn dl">Скачать</a><a class="btn wa">Отправить в WhatsApp</a></div>';
+  const q=s=>el.querySelector(s),a=q('audio'),range=q('input'),play=q('.play'),key='pos-'+x.id;
+  q('h3').textContent=x.title;q('.meta').textContent=[x.date,x.ref,x.guest&&'Гость: '+x.guest].filter(Boolean).join(' · ');
+  if(x.src)q('.note').remove();else{q('.note').innerHTML='<span class="q">Пример: вместо записи тишина</span>'}
+  a.src=x.src||silence(180);q('.dl').href=a.src;q('.dl').download=x.id+(x.src?'.mp3':'.wav');
+  q('.wa').href='https://wa.me/?text='+encodeURIComponent(x.title+' https://tidingsofglory.xyz/#sermons');
+  a.onloadedmetadata=()=>{range.max=Math.floor(a.duration);q('.tm span+span').textContent=mm(a.duration);const p=store.get(key);if(p<a.duration-5)a.currentTime=p};
+  a.ontimeupdate=()=>{range.value=a.currentTime;q('.tm span').textContent=mm(a.currentTime);if(a.currentTime>0)store.set(key,a.currentTime)};
+  a.onplay=()=>{all.forEach(o=>o!==a&&o.pause());play.textContent='Пауза'};a.onpause=()=>play.textContent='Слушать';
+  play.onclick=()=>a.paused?a.play().catch(()=>{}):a.pause();
+  range.oninput=()=>a.currentTime=range.value;
+  el.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>a.currentTime=Math.max(0,a.currentTime+ +b.dataset.j));
+  q('.sp').onclick=e=>{const next={1:1.25,1.25:1.5,1.5:1}[a.playbackRate]||1;a.playbackRate=next;e.target.textContent=next+'×'};
+  all.push(a);return el};
+document.getElementById('list').append(...SERMONS.map(card));
+document.getElementById('last').append(card(SERMONS[0]));
+addEventListener('hashchange',()=>all.forEach(a=>a.pause()));
 }</script></body></html>
