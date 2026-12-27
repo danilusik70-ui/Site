@@ -34,7 +34,7 @@ blockquote{font-size:clamp(40px,5.6vw,80px);line-height:.95;max-width:17em}
 footer{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between;border-top:8px solid var(--red)}footer.p{padding-block:36px}
 header{position:sticky;top:0;z-index:5}.gate header{opacity:0;visibility:hidden}
 /* Вход через ворота: .trip задаёт длину прокрутки, .stage стоит на месте, сайт (.peek) лежит под холстом */
-.trip{height:320vh;margin-top:calc(-1*var(--top,100px))}
+.trip{height:260vh;margin-top:calc(-1*var(--top,100px))}
 .stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#fff}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%}
 .peek{position:absolute;inset:0;display:flex;flex-direction:column}
@@ -126,7 +126,7 @@ const leaf=(side,th)=>{
 };
 const hole=pts=>{cx.globalCompositeOperation='destination-out';poly(pts,'#000');cx.globalCompositeOperation='source-over'};
 const draw=p=>{
-  const o=ease(seg(p,.02,.54)),go=seg(p,.15,.94)**1.7,th=o*2.05;
+  const o=ease(seg(p,.02,.72)),go=seg(p,.35,.92)**1.3,th=o*2.05;
   Z=Z0+(Z1-Z0)*go;f=s0*Z0;const y0=gy-EYE*s0;hy=y0+(H*.55-y0)*go;
   cx.clearRect(0,0,W,H);
   if(go<1){
@@ -138,7 +138,7 @@ const draw=p=>{
     const al=1-seg(p,.02,.09);if(al>0){const k=f/Z;cx.save();cx.globalAlpha=al;cx.translate(W/2,hy-((SP+R)*.545-EYE)*k);cx.scale(k*fs/100,k*fs/100);cx.font=FONT;cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='#fff';cx.fillText('ВЕСТЬ СЛАВЫ',0,0);cx.restore()}
   }
   $('.in').style.transform=still?'':`scale(${.85+.15*go})`;
-  cv.style.pointerEvents=go===1?'none':'auto';
+  cv.style.opacity=1-seg(go,.25,.7);cv.style.pointerEvents=go>.7?'none':'auto';
   document.documentElement.classList.toggle('gate',!still&&go<1&&!trip.closest('[hidden]'));
   $('#cue').style.opacity=1-seg(p,.02,.09)
 };
