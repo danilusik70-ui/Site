@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><title>Весть Славы, Ашдод</title><meta name="robots" content="noindex">
-<meta name="claude:search" content="Черновик сайта христианской мессианской общины «Весть Славы» в Ашдоде на русском языке. Четыре раздела: главная, о церкви, встречи и контакты. Посетитель узнаёт время встреч, ближайшую дату и адрес. При прокрутке нарисованные ворота открываются, и взгляд проходит сквозь них на сайт; красный, чёрный, белый, крупные узкие буквы; жёлтым отмечено то, что ещё нужно уточнить. Сайт церкви, church website.">
+<meta name="claude:search" content="Черновик сайта христианской мессианской общины «Весть Славы» в Ашдоде на русском языке. Четыре раздела: главная, о церкви, встречи и контакты. Посетитель узнаёт время встреч, ближайшую дату и адрес. При прокрутке нарисованные ворота открываются, и взгляд проходит сквозь них на сайт; дуб, камень, золото, янтарный, чёрный, белый, крупные узкие буквы; жёлтым отмечено то, что ещё нужно уточнить. Сайт церкви, church website.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;700;800&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Sofia+Sans:wght@400;700;800&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap" rel="stylesheet">
 <style>
 /* Палитра одна для светлой и тёмной темы: это плакат */
-:root{color-scheme:light;--red:#6e1a28;--ink:#17110f}
+:root{color-scheme:light;--red:#e9a23b;--deep:#944a00;--ink:#17110f}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#fff;color:var(--ink);font:18px/1.5 'Sofia Sans',Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p,dl,dd,ul,blockquote{margin:0;padding:0}
 h1,h2,.big,.mt b,blockquote{font-family:'Sofia Sans Extra Condensed','Arial Narrow',sans-serif;font-weight:900;text-transform:uppercase;line-height:.88}
 h1{font-size:clamp(76px,13vw,184px);line-height:.82}h2{font-size:clamp(52px,7vw,96px)}h3{font-size:22px;line-height:1.25;font-weight:800}
 .big{font-size:clamp(64px,12vw,170px)}p{max-width:64ch}a{color:inherit}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-.p{padding:clamp(44px,6vw,72px) clamp(20px,5vw,72px)}.red{background:var(--red);color:#fff}.ink{background:var(--ink);color:#fff}
+.p{padding:clamp(44px,6vw,72px) clamp(20px,5vw,72px)}.red{background:var(--red);color:var(--ink)}.ink{background:var(--ink);color:#fff}
 .draft{background:#ffe45c;padding:8px clamp(20px,5vw,72px);font-size:16px}
 header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 32px;padding:8px clamp(20px,5vw,72px)}
 .brand{font-weight:800;font-size:22px;text-decoration:none;padding-block:6px}
@@ -21,20 +21,20 @@ nav{display:flex;flex-wrap:wrap;gap:0 clamp(14px,2.4vw,28px)}nav a{display:flex;
 .hero>div{align-self:center;padding-block:44px 48px}.hero svg{display:block;width:100%;max-width:560px;margin:40px auto -1px}
 .sub{font-size:clamp(22px,2vw,28px);line-height:1.3;font-weight:700;margin-top:28px}
 .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;background:#fff;color:var(--ink);border:0;border-radius:0;font:700 18px/1.2 'Sofia Sans',Arial,sans-serif;text-decoration:none;cursor:pointer}.btn:hover,.btn.k{background:var(--ink);color:#fff}.btn.k:hover{background:var(--red)}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;background:#fff;color:var(--ink);border:0;border-radius:0;font:700 18px/1.2 'Sofia Sans',Arial,sans-serif;text-decoration:none;cursor:pointer}.btn:hover,.btn.k{background:var(--ink);color:#fff}.btn.k:hover{background:var(--red);color:var(--ink)}
 .mt{border-top:8px solid var(--ink);display:grid;grid-template-columns:minmax(0,46fr) minmax(0,38fr) minmax(0,16fr);align-items:baseline;gap:0 24px;padding:18px 0 8px}
-.mt b{font-size:clamp(56px,11vw,150px);line-height:.9}.mt .r{color:var(--red)}.mt span{font-weight:700}
+.mt b{font-size:clamp(56px,11vw,150px);line-height:.9}.mt .r{color:var(--deep)}.mt span{font-weight:700}
 .next{border-top:8px solid var(--ink);padding-top:18px;font-size:22px;max-width:none}
 blockquote{font-size:clamp(40px,5.6vw,80px);line-height:.95;max-width:17em}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px}.stack>*+*{margin-top:18px}.lead{font-size:clamp(20px,2vw,26px);line-height:1.4}
 .q{background:#ffe45c;color:var(--ink);padding:2px 8px;font-size:16px;font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .photo{min-height:300px;border:3px dashed var(--ink);display:grid;place-content:center;justify-items:center;text-align:center;gap:10px;padding:24px}
-.creed{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin-top:28px}.creed li{border-top:2px solid var(--ink);padding:18px 0 28px}.creed p{margin-top:6px}.creed p+p{color:var(--red);font-weight:700;font-size:16px}
+.creed{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;margin-top:28px}.creed li{border-top:2px solid var(--ink);padding:18px 0 28px}.creed p{margin-top:6px}.creed p+p{color:var(--deep);font-weight:700;font-size:16px}
 .facts{margin-top:28px}.facts>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:6px 32px;padding:18px 0;border-top:2px solid var(--ink)}.facts dt{font-weight:800;font-size:20px}
 footer{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between;border-top:8px solid var(--red)}footer.p{padding-block:36px}
 header{position:sticky;top:0;z-index:5}.gate header{opacity:0;visibility:hidden}
 /* Вход через ворота: .trip задаёт длину прокрутки, .stage стоит на месте, сайт (.peek) лежит под холстом */
-.trip{height:260vh;margin-top:calc(-1*var(--top,100px))}
+.trip{height:300vh;margin-top:calc(-1*var(--top,100px))}
 .stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#fff}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%}
 .peek{position:absolute;inset:0;display:flex;flex-direction:column}
@@ -47,9 +47,9 @@ header{position:sticky;top:0;z-index:5}.gate header{opacity:0;visibility:hidden}
 @media(max-width:640px){.hero,.g2,.creed,.facts>div{grid-template-columns:minmax(0,1fr)}.hero>div{padding-bottom:0}.hero svg{max-width:340px;margin-top:24px}.mt{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.mt span{grid-column:1/-1}}
 </style><style>.sw{position:fixed;right:10px;bottom:10px;z-index:9;display:flex;gap:6px;background:#17110fdd;padding:6px}
 .sw button{min-height:44px;padding:0 14px;border:2px solid #c9992f;background:none;color:#fff;font:700 16px 'Sofia Sans',Arial,sans-serif;cursor:pointer}.sw button[aria-pressed=true]{background:#c9992f;color:#17110f}
-.cue{bottom:calc(100vh - 100svh + 20px);right:auto!important;background:#17110fd9;padding:8px 12px;text-shadow:none!important}</style><style>
+.cue{width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style><style>
 .srm{border-top:8px solid var(--ink);padding:20px 0 28px;margin-top:20px;max-width:720px}
-.srm h3{font-size:26px}.srm .meta{font-weight:700;color:var(--red)}
+.srm h3{font-size:26px}.srm .meta{font-weight:700;color:var(--deep)}
 .srm input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0}
 .srm .tm{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;font-size:16px}
 .srm .ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -74,7 +74,7 @@ header{position:sticky;top:0;z-index:5}.gate header{opacity:0;visibility:hidden}
 <section class="ink p"><blockquote>Поднимите, врата, верхи ваши, и&nbsp;поднимитесь, двери вечные, и&nbsp;войдет Царь славы!</blockquote><p style="margin-top:20px">Псалом 23:7</p></section>
 <section class="p g2"><div class="stack"><h2>Кто мы</h2><p class="lead">Мы поместная церковь в Ашдоде. Вместе с иерусалимской общиной «Царь Великой Славы» входим в движение «Кацир Рав», что значит «великая жатва».</p><a class="btn k" href="#about">О церкви</a></div><div class="photo"><strong>Место для фото общины</strong><span class="q">Нужна ваша фотография</span></div></section>
 </div>
-<div data-view="about"><style>.cr p{font-size:clamp(21px,2.4vw,28px);line-height:1.45;max-width:46em}.qa{border-top:2px solid var(--ink);padding:22px 0}.qa h3{font-size:24px;margin-bottom:8px}.qa p+p{margin-top:12px}.vs{border-left:5px solid var(--red);padding-left:14px}.vs span{display:block;font-size:16px;font-weight:700;color:var(--red)}</style><section class="red p"><h1 class="big">О церкви</h1></section><section class="p stack cr"><h2>Символ веры</h2><p>Веруем в Бога, Отца Всемогущего, Творца неба и земли.</p><p>И в Йешуа Машиаха, Единственного Его Сына, Господа нашего, Который был зачат Духом Святым, рождён девой Мирьям, страдал при Понтии Пилате, был распят, умер и погребён, сошёл в шеол, в третий день воскрес из мёртвых, восшёл на небеса и восседает одесную Бога, Отца Всемогущего, и оттуда придёт судить живых и мёртвых.</p><p>Веруем в Духа Святого, Руах ха-Кодеш, в святую вселенскую Церковь, общение святых, прощение грехов, воскресение тела и жизнь вечную.</p><ul id="creed" hidden></ul></section><section class="p" style="padding-top:0"><h2 style="margin-bottom:24px">Вопросы и ответы</h2><div class="qa"><h3>Иисус (Йешуа): человек, пророк или Бог?</h3><p><strong>Бог во плоти.</strong> Истинный Бог и истинный человек.</p><p class="vs">«В начале было Слово, и Слово было у Бога, и Слово было Бог… И Слово стало плотию, и обитало с нами»<span>Иоанна 1:1, 14</span></p><p class="vs">«Ибо в Нём обитает вся полнота Божества телесно»<span>Колоссянам 2:9</span></p><p class="vs">«Ибо младенец родился нам, Сын дан нам… и нарекут имя Ему: Чудный, Советник, Бог крепкий, Отец вечности, Князь мира»<span>Исаия 9:6</span></p></div><div class="qa"><h3>Кто такой Йешуа?</h3><p>Йешуа (<bdi lang="he" dir="rtl">ישוע</bdi>) это еврейское имя того, кого по-русски называют Иисусом. Оно означает «Спаситель». Мы верим, что Он Машиах (Мессия), обещанный в Писаниях Израиля, и Сын Божий.</p></div><div class="qa"><h3>Что значит «мессианская община»?</h3><p>Мы еврейская община, которая верит в Йешуа как в Мессию. Мы читаем и Танах, и Новый Завет.</p></div><div class="qa"><h3>Вы живёте по закону Моисея?</h3><p>Нет, мы не под законом. Мы спасены благодатью через веру, а не делами (Эфесянам 2:8–9; Римлянам 6:14). Тору мы читаем и чтим как Слово Божье.</p></div><div class="qa"><h3>Я не еврей. Мне можно прийти?</h3><p>Да. Мы рады каждому. В Мессии евреи и народы вместе (Эфесянам 2:14).</p></div><div class="qa"><h3>Когда и на каком языке встречи?</h3><p>В субботу в 11:00, в среду в 18:00 молитва. Встречи проходят на русском языке. Адрес: Ашдод, ха-Оргим, 35, 9-й этаж.</p></div><div class="qa"><h3>Нужно ли как-то готовиться к первому визиту?</h3><p>Нет, особой подготовки не нужно. Дресс-кода у нас нет. Встреча обычно длится около 2 часов. По субботам парковка всегда свободна.</p></div><div class="qa"><h3>Можно прийти с детьми?</h3><p>Да, и даже нужно! У нас есть отдельное детское служение.</p></div></section><section class="p g2" style="border-top:8px solid var(--ink)"><div class="photo"><strong>Место для фото пресвитера</strong><span class="q">Нужна фотография</span></div><div class="stack"><h2>Пресвитер Максим</h2><p class="lead">Ведёт общину «Весть Славы» в Ашдоде.</p><p><span class="q">Нужно дополнить: несколько слов о пресвитере и историю общины</span></p></div></section></div>
+<div data-view="about"><style>.cr p{font-size:clamp(21px,2.4vw,28px);line-height:1.45;max-width:46em}.qa{border-top:2px solid var(--ink);padding:22px 0}.qa h3{font-size:24px;margin-bottom:8px}.qa p+p{margin-top:12px}.vs{border-left:5px solid var(--red);padding-left:14px}.vs span{display:block;font-size:16px;font-weight:700;color:var(--deep,var(--red))}</style><section class="red p"><h1 class="big">О церкви</h1></section><section class="p stack cr"><h2>Символ веры</h2><p>Веруем в Бога, Отца Всемогущего, Творца неба и земли.</p><p>И в Йешуа Машиаха, Единственного Его Сына, Господа нашего, Который был зачат Духом Святым, рождён девой Мирьям, страдал при Понтии Пилате, был распят, умер и погребён, сошёл в шеол, в третий день воскрес из мёртвых, восшёл на небеса и восседает одесную Бога, Отца Всемогущего, и оттуда придёт судить живых и мёртвых.</p><p>Веруем в Духа Святого, Руах ха-Кодеш, в святую вселенскую Церковь, общение святых, прощение грехов, воскресение тела и жизнь вечную.</p><ul id="creed" hidden></ul></section><section class="p" style="padding-top:0"><h2 style="margin-bottom:24px">Вопросы и ответы</h2><div class="qa"><h3>Иисус (Йешуа): человек, пророк или Бог?</h3><p><strong>Бог во плоти.</strong> Истинный Бог и истинный человек.</p><p class="vs">«В начале было Слово, и Слово было у Бога, и Слово было Бог… И Слово стало плотию, и обитало с нами»<span>Иоанна 1:1, 14</span></p><p class="vs">«Ибо в Нём обитает вся полнота Божества телесно»<span>Колоссянам 2:9</span></p><p class="vs">«Ибо младенец родился нам, Сын дан нам… и нарекут имя Ему: Чудный, Советник, Бог крепкий, Отец вечности, Князь мира»<span>Исаия 9:6</span></p></div><div class="qa"><h3>Кто такой Йешуа?</h3><p>Йешуа (<bdi lang="he" dir="rtl">ישוע</bdi>) это еврейское имя того, кого по-русски называют Иисусом. Оно означает «Спаситель». Мы верим, что Он Машиах (Мессия), обещанный в Писаниях Израиля, и Сын Божий.</p></div><div class="qa"><h3>Что значит «мессианская община»?</h3><p>Мы еврейская община, которая верит в Йешуа как в Мессию. Мы читаем и Танах, и Новый Завет.</p></div><div class="qa"><h3>Вы живёте по закону Моисея?</h3><p>Нет, мы не под законом. Мы спасены благодатью через веру, а не делами (Эфесянам 2:8–9; Римлянам 6:14). Тору мы читаем и чтим как Слово Божье.</p></div><div class="qa"><h3>Я не еврей. Мне можно прийти?</h3><p>Да. Мы рады каждому. В Мессии евреи и народы вместе (Эфесянам 2:14).</p></div><div class="qa"><h3>Когда и на каком языке встречи?</h3><p>В субботу в 11:00, в среду в 18:00 молитва. Встречи проходят на русском языке. Адрес: Ашдод, ха-Оргим, 35, 9-й этаж.</p></div><div class="qa"><h3>Нужно ли как-то готовиться к первому визиту?</h3><p>Нет, особой подготовки не нужно. Дресс-кода у нас нет. Встреча обычно длится около 2 часов. По субботам парковка всегда свободна.</p></div><div class="qa"><h3>Можно прийти с детьми?</h3><p>Да, и даже нужно! У нас есть отдельное детское служение.</p></div></section><section class="p g2" style="border-top:8px solid var(--ink)"><div class="photo"><strong>Место для фото пресвитера</strong><span class="q">Нужна фотография</span></div><div class="stack"><h2>Пресвитер Максим</h2><p class="lead">Ведёт общину «Весть Славы» в Ашдоде.</p><p><span class="q">Нужно дополнить: несколько слов о пресвитере и историю общины</span></p></div></section></div>
 <div data-view="sermons">
 <section class="red p"><h1 class="big">Проповеди</h1></section>
 <section class="p" id="list"></section>
@@ -122,7 +122,7 @@ const clamp=x=>Math.min(1,Math.max(0,x)),ease=x=>x*x*(3-2*x),seg=(p,a,b)=>clamp(
 const poly=(pts,col)=>{ // обрезаем то, что уже позади камеры, и проецируем
   const m=Z-NEAR,o=[];
   for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length],ia=a[2]<=m,ib=b[2]<=m;if(ia)o.push(a);if(ia!==ib){const k=(m-a[2])/(b[2]-a[2]);o.push([a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,m])}}
-  if(o.length<3)return;cx.fillStyle=col;cx.beginPath();for(const[x,y,z]of o){const k=f/(Z-z);cx.lineTo(W/2+x*k,hy-(y-EYE)*k)}cx.fill()};
+  if(o.length<3)return;let l=1e9,r=-1e9,u=1e9,d=-1e9;const s=o.map(([x,y,z])=>{const k=f/(Z-z),X=W/2+x*k,Y=hy-(y-EYE)*k;l=Math.min(l,X);r=Math.max(r,X);u=Math.min(u,Y);d=Math.max(d,Y);return[X,Y]});if(r<0||l>W||d<0||u>H)return;cx.fillStyle=col;cx.beginPath();for(const[X,Y]of s)cx.lineTo(X,Y);cx.fill()};
 const flat=(p,z)=>p.map(([x,y])=>[x,y,z]);
 const shape=()=>{
   arch=[[-R,-2]];for(let i=0;i<=40;i++){const a=Math.PI*(1-i/40);arch.push([R*Math.cos(a),SP+R*Math.sin(a)])}arch.push([R,-2]);
@@ -130,88 +130,214 @@ const shape=()=>{
   build()};
 const top=u=>SP+Math.sqrt(R*R-(R-u)**2);
 const THEMES={
-  oak:{site:'#6e1a28',wood:['#6b4224','#5d3820','#74492a','#633c22'],line:'#24140a',iron:'#1d1a19',ironHi:'#4a4441'},
-  wine:{site:'#6e1a28',wood:['#6a1c27','#5c1721','#76222e','#631a25'],line:'#2a080e',iron:'#1b1415',ironHi:'#46383a'}};
+  oak:{site:'#e9a23b',wood:['#6b4224','#5d3820','#74492a','#633c22'],line:'#24140a',iron:'#1d1a19',ironHi:'#4a4441'},
+  wine:{site:'#e9a23b',wood:['#6a1c27','#5c1721','#76222e','#631a25'],line:'#2a080e',iron:'#1b1415',ironHi:'#46383a'}};
 let T0=THEMES.oak;
 const GOLD=['#7a5618','#c9992f','#f6dc8c'],STONE=['#d8c39a','#cdb58a','#e2d0a9','#c5ac80','#d3bc91'],MORTAR='#8d7756';
 let rnd;const seed=s=>{rnd=()=>(s=(s*16807)%2147483647)/2147483647};
 const circle=(u,h,rx,ry=rx,n=14)=>Array.from({length:n},(_,i)=>[u+rx*Math.cos(i*2*Math.PI/n),h+ry*Math.sin(i*2*Math.PI/n)]);
 const band=(u,h,r1,r2,a0,a1,n)=>Array.from({length:n},(_,i)=>{const a=a0+(a1-a0)*i/n,b=a0+(a1-a0)*(i+1.04)/n,p=(q,r)=>[u+r*Math.cos(q),h+r*Math.sin(q)];return[p(a,r1),p(a,r2),p(b,r2),p(b,r1)]});
-let DOOR=[],WALL=[];
+// Слова на створках: холст с надписью переносится на дверь вертикальными полосками и поворачивается вместе с ней
+const WORDS={};
+const buildWords=()=>{const q=Math.max(1,s0*Math.min(devicePixelRatio||1,2)*1.6);for(const[w,s]of[['ВЕСТЬ',-1],['СЛАВЫ',1]]){
+  const c=WORDS[s]?.c||document.createElement('canvas'),g=c.getContext('2d');cx.font=FONT;cx.textAlign='center';const m=cx.measureText(w),e=fs/100,wu=m.width*e+8,hu=fs*1.15;c.width=wu*q;c.height=hu*q;WORDS[s]={c,wu,hu};
+  g.setTransform(q*e,0,0,q*e,c.width/2,c.height/2);g.font=FONT;g.textAlign='center';g.textBaseline='middle';const x=(m.actualBoundingBoxLeft-m.actualBoundingBoxRight)/2;
+  g.fillStyle='rgba(0,0,0,.75)';g.fillText(w,x+3,5);g.strokeStyle=GOLD[0];g.lineWidth=5;g.strokeText(w,x,0);const l=g.createLinearGradient(0,-45,0,45);l.addColorStop(0,GOLD[2]);l.addColorStop(.55,GOLD[1]);l.addColorStop(1,GOLD[2]);g.fillStyle=l;g.fillText(w,x,0)}};
+// Объёмные детали створок. Координаты створки: u от петель к щели, h вверх, t к зрителю (лицо t=0, изнанка t=T)
+let DOORS={},WALL=[],PLQ=null;const T=-11;
+const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),mix=(a,b,k)=>{const p=hx(a),q=hx(b);return'#'+p.map((v,i)=>Math.round(v+(q[i]-v)*k).toString(16).padStart(2,'0')).join('')};
+const ramp=(m,k)=>k<0?mix(m[1],m[0],Math.min(1,-k)):mix(m[1],m[2],Math.min(1,k));
+const AU=['#4d3208','#c9992f','#fff0b4'],FE=['#050404','#322d2b','#a39a94'],ST=['#33363a','#9aa0a6','#f4f7fa'],oak=c=>[mix(c,'#120702',.75),c,mix(c,'#ffd9a0',.55)];
+// набор фигур для лица (sg=1) или изнанки (sg=-1); nx переводит направление u в «вправо на экране» для света
+const kit=(list,sg,left)=>{
+  const nx=(left?1:-1)*sg,tt=z=>sg>0?z:T-z;
+  const add=(p,c,n)=>list.push([p.map(([u,h,z=0])=>[u,h,tt(z)]),c,n&&[n[0],n[1],n[2]*sg]]);
+  const lit=(m,n)=>{const l=Math.hypot(...n)||1,d=(-.5*n[0]*nx+.6*n[1]+.62*n[2])/l;return ramp(m,(d-.62)*(d<.62?.85:1.7))};
+  const inset=(p,e)=>{const n=p.length;return p.map((b,i)=>{const a=p[(i+n-1)%n],c=p[(i+1)%n],l1=Math.hypot(b[0]-a[0],b[1]-a[1])||1,l2=Math.hypot(c[0]-b[0],c[1]-b[1])||1,
+    x1=-(b[1]-a[1])/l1,y1=(b[0]-a[0])/l1,x2=-(c[1]-b[1])/l2,y2=(c[0]-b[0])/l2,k=e/Math.max(.45,1+x1*x2+y1*y2);return[b[0]+(x1+x2)*k,b[1]+(y1+y2)*k]})};
+  const shadow=(p,z,d=3)=>{for(const[k,a]of[[1,.22],[.5,.3]])add(p.map(([u,h])=>[u+nx*d*k*.7,h-d*k,z]),`rgba(0,0,0,${a})`,[0,0,1])};
+  const bevel=(p,z0,z1,e,m,sh=0)=>{const ar=p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a[0]*b[1]-b[0]*a[1]},0);if(ar<0)p=[...p].reverse();
+    if(sh)shadow(p,z0,sh);const q=inset(p,e);
+    p.forEach((a,i)=>{const j=(i+1)%p.length,b=p[j],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(l<.05)return;const n=[(b[1]-a[1])/l*(z1-z0),-(b[0]-a[0])/l*(z1-z0),Math.max(e,.01)];add([[...a,z0],[...b,z0],[...q[j],z1],[...q[i],z1]],lit(m,n),n)});
+    add(q.map(a=>[...a,z1]),m[1],[0,0,1])};
+  const box=(u0,u1,h0,h1,z0,z1,e,m,sh)=>bevel([[u0,h0],[u1,h0],[u1,h1],[u0,h1]],z0,z1,e,m,sh);
+  const dome=(u,h,r,z,m=AU,n=10)=>{shadow(circle(u,h,r,r,n),z,r*.7);for(const[k,g,c]of[[1,0,-.75],[.86,.35,-.25],[.66,.6,.1],[.42,.82,.5],[.2,.95,1]])add(circle(u-nx*r*(1-k)*.5,h+r*(1-k)*.55,r*k,r*k,n).map(q=>[...q,z+r*g*.8]),ramp(m,c),[0,0,1])};
+  // круглый прут по дуге: кольца и завитки
+  const rod=(u,h,rc,rt,zc,a0,a1,n,m,k=5)=>{const P=(a,b)=>[u+(rc+rt*Math.cos(b))*Math.cos(a),h+(rc+rt*Math.cos(b))*Math.sin(a),zc+rt*Math.sin(b)];
+    for(let i=0;i<n;i++){const a=a0+(a1-a0)*i/n,b=a0+(a1-a0)*(i+1.06)/n,c=(a+b)/2;for(let j=0;j<k;j++){const d=Math.PI*j/k,e=Math.PI*(j+1.08)/k,g=(d+e)/2,nn=[Math.cos(g)*Math.cos(c),Math.cos(g)*Math.sin(c),Math.sin(g)];add([P(a,d),P(b,d),P(b,e),P(a,e)],lit(m,nn),nn)}}};
+  const cyl=(u,h0,h1,r,zc,m,k=6)=>{for(let j=0;j<k;j++){const d=Math.PI*j/k,e=Math.PI*(j+1.06)/k,g=(d+e)/2,nn=[Math.cos(g),0,Math.sin(g)];add([[u+r*Math.cos(d),h0,zc+r*Math.sin(d)],[u+r*Math.cos(d),h1,zc+r*Math.sin(d)],[u+r*Math.cos(e),h1,zc+r*Math.sin(e)],[u+r*Math.cos(e),h0,zc+r*Math.sin(e)]],lit(m,nn),nn)}};
+  return{add,bevel,box,dome,rod,cyl,shadow,lit}};
 const build=()=>{
-  seed(7);DOOR=[];WALL=[];const H1=SP+R,add=(p,c)=>DOOR.push([p,c]),lim=(u,h)=>Math.min(h,top(u)-2);
-  // доски и волокна
-  const n=6,w=R/n;
-  for(let i=0;i<n;i++){const a=i*w,b=a+w,p=[[a,0]];for(let j=0;j<=5;j++){const u=a+w*j/5;p.push([u,top(u)])}p.push([b,0]);add(p,T0.wood[i%4]);
-    for(let k=0;k<5;k++){const u=a+3+rnd()*(w-6),h0=rnd()*H1*.7,len=60+rnd()*H1*.5,wd=.35+rnd()*.8,amp=.6+rnd()*1.8,ph=rnd()*6,L=[],Rr=[];
-      for(let j=0;j<=12;j++){const h=lim(u,h0+len*j/12),x=u+amp*Math.sin(ph+j*.7),th=wd*Math.sin(Math.PI*(j+.3)/12.6);L.push([x-th,h]);Rr.unshift([x+th,h])}
-      add(L.concat(Rr),k%3?'rgba(20,8,0,.34)':'rgba(255,214,160,.13)')}
-    if(rnd()<.6){const u=a+w/2,h=40+rnd()*SP*.8;add(circle(u,h,3.2,7),'rgba(20,8,0,.45)');add(circle(u,h,1.3,3),'rgba(20,8,0,.6)')}
-    add([[a,0],[a+1.4,0],[a+1.4,top(a+1.4)],[a,top(a)]],T0.line);add([[a+1.4,0],[a+2.3,0],[a+2.3,top(a+2.3)-1],[a+1.4,top(a+1.4)-1]],'rgba(255,220,170,.18)')}
-  const stud=(u,h,r)=>{add(circle(u+.8,h-1,r+.6),'rgba(0,0,0,.45)');add(circle(u,h,r),GOLD[0]);add(circle(u-.3,h+.3,r*.72),GOLD[1]);add(circle(u-r*.3,h+r*.32,r*.3),GOLD[2])};
-  // кованая окантовка по краю
-  const out=[],inn=[];for(let i=0;i<=24;i++){const q=Math.PI/2*i/24;out.push([R-R*Math.cos(q),SP+R*Math.sin(q)]);inn.unshift([R-(R-9)*Math.cos(q),SP+(R-9)*Math.sin(q)])}
-  add([[0,0],...out,[R,SP+R-9],...inn.slice(1),[9,0]],T0.iron);
-  for(let i=1;i<9;i++){const q=Math.PI/2*i/9;stud(R-(R-4.5)*Math.cos(q),SP+(R-4.5)*Math.sin(q),2.4)}
-  for(let h=20;h<SP;h+=42)stud(4.5,h,2.4);
-  // нижняя оковка
-  add([[0,0],[R,0],[R,30],[0,30]],T0.iron);add([[0,30],[R,30],[R,32],[0,32]],T0.ironHi);for(let u=12;u<R;u+=22)stud(u,15,3.4);
-  // петли с завитками
-  for(const k of[.14,.425,.69]){const h=H1*k;
-    add([[0,h-13],[30,h-7],[78,h-6],[92,h-13],[112,h],[92,h+13],[78,h+6],[30,h+7],[0,h+13]],T0.iron);
-    add([[3,h+6],[30,h+2],[88,h+2],[102,h+.5],[88,h],[30,h]],T0.ironHi);
-    for(const s of[1,-1])for(const q of band(60,h+s*14,7,11,s>0?-1.6:1.6,s>0?2.6:-2.6,10))add(q,T0.iron);
-    for(const u of[10,32,82,100])stud(u,h,u>90?2.6:3.6)}
-  // золотая ручка: накладка и кольцо
-  const u=R-19,h=H1*.3;
-  add([[u,h+38],[u+9,h+25],[u+12,h+12],[u+9,h-2],[u,h-14],[u-9,h-2],[u-12,h+12],[u-9,h+25]],GOLD[0]);
-  add([[u,h+34],[u+7,h+23],[u+9.5,h+12],[u+7,h],[u,h-10],[u-7,h],[u-9.5,h+12],[u-7,h+23]],GOLD[1]);
-  for(const q of band(u+1.5,h-10,12,19,0,2*Math.PI,28))add(q,'rgba(0,0,0,.4)');
-  for(const q of band(u,h-7,12,19,0,2*Math.PI,28))add(q,GOLD[0]);
-  for(const q of band(u,h-7,13.5,17.5,0,2*Math.PI,28))add(q,GOLD[1]);
-  for(const q of band(u,h-7,15,16.6,1.7,3.6,10))add(q,GOLD[2]);
-  add(circle(u,h+12,7),GOLD[0]);add(circle(u,h+12,5.2),GOLD[1]);add(circle(u-1.6,h+13.8,2),GOLD[2]);
-  // стена из тёсаного камня
-  const stone=(p,c,bev=2.2)=>{const cx0=p.reduce((s,q)=>s+q[0],0)/p.length,cy0=p.reduce((s,q)=>s+q[1],0)/p.length,sh=(dx,dy,k)=>p.map(([x,y])=>[x+(cx0-x)*k+dx,y+(cy0-y)*k+dy]);
-    WALL.push([p,'#f0e2c2']);WALL.push([sh(bev*.6,-bev*.6,.015),'#a48c66']);WALL.push([sh(0,0,.09),c])};
-  const pick=()=>STONE[Math.floor(rnd()*STONE.length)];
-  WALL.push([[[-700,0],[700,0],[700,1300],[-700,1300]],MORTAR]);
-  for(let y=0,row=0;y<SP+R+260;y+=44,row++){for(let x=-520-(row%2)*40;x<520;){const bw=62+rnd()*40,x1=x+bw;
-      const near=Math.min(Math.abs(x),Math.abs(x1),x<0&&x1>0?0:1e9),far=Math.max(Math.abs(x),Math.abs(x1));
-      if(!(far<R+20&&y<SP+R))stone([[x+2,y+2],[x1-2,y+2],[x1-2,y+42],[x+2,y+42]],pick());x=x1}}
-  // косяки и клинчатые камни арки
-  for(const s of[-1,1])for(let y=0,i=0;y<SP-1;i++){const y1=Math.min(SP,y+SP/8),o=R+(i%2?54:44);stone([[s*R,y+1.5],[s*o,y+1.5],[s*o,y1-1.5],[s*R,y1-1.5]],'#e6d5ae',3);y=y1}
-  for(let i=0;i<13;i++){const a=Math.PI*i/13+.008,b=Math.PI*(i+1)/13-.008,key=i===6,o=R+(key?62:i%2?54:46),p=(q,r)=>[r*Math.cos(q),SP+r*Math.sin(q)];
-    stone([p(a,R),p(a,o),p((a+b)/2,o+2),p(b,o),p(b,R)],key?'#eeddb6':i%2?'#dcc79d':'#e6d5ae',3)}
+  WALL=[];const H1=SP+R,KH=H1*.3;
+  for(const side of[-1,1]){const L0=side<0,D3=DOORS[side]={front:[],back:[],lock:[],edge:[]};seed(L0?7:4242);const lim=(u,h)=>Math.min(h,top(u)-4);
+    const F=kit(D3.front,1,L0),cuts=L0?[0,22,45,66,87,110,R]:[0,23,43,66,89,109,R],n=cuts.length-1;
+    // доски со скруглёнными кромками, волокна, сучки
+    for(let i=0;i<n;i++){const a=cuts[i],b=cuts[i+1],w=b-a,p=[[a+.5,0]];p.push([b-.5,0]);for(let j=5;j>=0;j--){const u=a+.5+(w-1)*j/5;p.push([u,top(u)])}
+      F.bevel(p,0,3.4,2.4,oak(T0.wood[(i*(L0?1:3)+(L0?0:2))%4]));
+      for(let k=0;k<5;k++){const u=a+4+rnd()*(w-8),h0=rnd()*H1*.7,len=60+rnd()*H1*.5,wd=.35+rnd()*.7,amp=.5+rnd()*1.3,ph=rnd()*6,L=[],Rr=[];
+        for(let j=0;j<=9;j++){const h=lim(u,h0+len*j/9),x=u+amp*Math.sin(ph+j*.9),th=wd*Math.sin(Math.PI*(j+.3)/9.6);L.push([x-th,h,3.5]);Rr.unshift([x+th,h,3.5])}
+        F.add(L.concat(Rr),k%3?'rgba(20,8,0,.34)':'rgba(255,214,160,.13)',[0,0,1])}
+      if(rnd()<.5){const u=a+w/2,h=40+rnd()*SP*.8;F.add(circle(u,h,3.2,7).map(q=>[...q,3.5]),'rgba(20,8,0,.45)',[0,0,1]);F.add(circle(u,h,1.3,3).map(q=>[...q,3.5]),'rgba(20,8,0,.6)',[0,0,1])}
+      // свет в щелях между досками
+      if(i&&i!==3)for(let g=0;g<2;g++){const h0=60+rnd()*H1*.6,h1=lim(a,h0+34+rnd()*60),m=(h0+h1)/2;if(h1>h0+10){F.add([[a-1.3,m,3.5],[a,h0-4,3.5],[a+1.3,m,3.5],[a,h1+4,3.5]],'rgba(255,170,60,.3)',[0,0,1]);F.add([[a-.55,m,3.6],[a,h0,3.6],[a+.55,m,3.6],[a,h1,3.6]],'rgba(255,226,150,.95)',[0,0,1])}}}
+    const stud=(u,h,r,z=7.5)=>F.dome(u,h,r,z);
+    // кованая обшивка по краю и снизу
+    const out=[],inn=[];for(let i=0;i<=16;i++){const q=Math.PI/2*i/16;out.push([R-R*Math.cos(q),SP+R*Math.sin(q)]);inn.unshift([R-(R-10)*Math.cos(q),SP+(R-10)*Math.sin(q)])}
+    F.bevel([[0,0],...out,...inn,[10,0]],3.4,7.5,2.2,FE,3);
+    for(let i=1;i<9;i++){const q=Math.PI/2*i/9;stud(R-(R-5)*Math.cos(q),SP+(R-5)*Math.sin(q),2.4)}
+    for(let h=48;h<SP;h+=42)stud(5,h,2.4);
+    F.box(0,R-.8,0,32,3.4,8.5,2.6,FE,4);for(let u=12;u<R;u+=22)stud(u,16,3.6,8.5);
+    // петли: полоса с гранями, шарнир, завитки из круглого прута
+    for(const k of[.14,.425,.69]){const h=H1*k;
+      for(const s of[1,-1]){F.rod(61.5,h+s*14-1.5,9,2.4,4,s>0?-1.6:1.6,s>0?2.6:-2.6,9,['#000','#1c1816','#1c1816'],1);F.rod(60,h+s*14,9,2.4,6,s>0?-1.6:1.6,s>0?2.6:-2.6,11,FE,4)}
+      F.bevel([[4,h-12],[30,h-7],[78,h-6],[92,h-14],[113,h],[92,h+14],[78,h+6],[30,h+7],[4,h+12]],3.4,9.5,3.4,FE,5);
+      for(const[a,b]of[[-17,-6],[-5,5],[6,17]])F.cyl(5,h+a,h+b,5,7.5,FE);
+      for(const u of[22,42,80,99])stud(u,h,u>90?2.6:3.4,9.5)}
+    // ручка: гранёная накладка и литое кольцо
+    const u=R-25,h=KH,pl=[[u-12,h-34],[u,h-47],[u+12,h-34],[u+12,h+25],[u,h+39],[u-12,h+25]];
+    F.bevel(pl,3.4,8,2.6,AU,5);stud(u,h+28,2,8);stud(u,h-39,1.8,8);
+    if(!L0){F.add(circle(u,h-24,4.4).map(q=>[...q,8.1]),AU[0],[0,0,1]);F.add(circle(u,h-24,3).map(q=>[...q,8.2]),'#150c05',[0,0,1]);F.add([[u-1.4,h-25,8.2],[u+1.4,h-25,8.2],[u+2.4,h-32,8.2],[u-2.4,h-32,8.2]],'#150c05',[0,0,1])}
+    F.rod(u+(L0?2:-2),h-4,15.2,3.6,8,0,2*Math.PI,22,['#2a1a04','#5a3e0e','#5a3e0e'],1);
+    F.rod(u,h,15.2,3.7,11.5,0,2*Math.PI,30,AU,6);F.dome(u,h+16,6.8,9,AU,16);
+
+    // изнанка: доски, перекладины
+    const B=kit(D3.back,-1,L0);
+    for(let i=0;i<n;i++){const a=cuts[i],b=cuts[i+1];B.bevel([[a+.4,0],[b-.4,0],[b-.4,top(b-.4)],[a+.4,top(a+.4)]],0,2.4,2,oak(T0.wood[(i+1)%4]))}
+    for(const k of[.12,.46,.7]){const h=H1*k;B.box(5,R-5,h-13,h+13,2.4,10,2.4,oak('#7d5230'),4);for(let u=16;u<R;u+=25)B.dome(u,h,3,10,FE)}
+    // замок: корпус, латунная крышка, окошко с шестернёй и засовом, ключ
+    const K=kit(D3.lock,-1,L0),y=KH-6;
+    if(!L0){
+      K.box(R-76,R-3,y-40,y+40,2.4,16,2,FE,6);K.box(R-71,R-8,y-35,y+35,16,18,1.6,AU);
+      K.box(R-66,R-13,y+3,y+30,18,18.2,.2,['#0d0805','#1d120a','#1d120a']);
+      const gu=R-50,gh=y+16.5,g=[];for(let i=0;i<40;i++){const q=i*Math.PI/20,r=i%4<2?11.5:8.6;g.push([gu+r*Math.cos(q),gh+r*Math.sin(q),19])}K.add(g,ST[1],[0,0,1]);K.add(circle(gu,gh,5.4).map(q=>[...q,19.1]),ST[0],[0,0,1]);K.dome(gu,gh,3.2,19.1,AU);
+      K.box(R-39,R-13,y+11,y+22,18.2,21,1.4,ST);
+      for(const[a,b]of[[-67,-31],[-12,-31],[-67,31],[-12,31]])K.dome(R+a,y+b,1.9,18,FE);
+      const ku=R-40,kh=y-15;K.dome(ku,kh,7,18,AU,14);
+      // ключ торчит из скважины, его кольцо стоит ребром к двери и хорошо видно из проёма
+      const P=(r,q)=>[ku,kh+r*Math.cos(q),51+r*Math.sin(q)];
+      K.add([[ku,kh-2.6,20],[ku,kh+2.6,20],[ku,kh+2.6,41],[ku,kh-2.6,41]],AU[0]);K.add([[ku,kh-.6,20],[ku,kh+1.8,20],[ku,kh+1.8,41],[ku,kh-.6,41]],AU[1]);
+      K.add([[ku,kh-4.6,30],[ku,kh+4.6,30],[ku,kh+4.6,33],[ku,kh-4.6,33]],AU[1]);
+      for(const[r0,r1,c]of[[6,13,AU[0]],[7.2,11.8,AU[1]],[9.6,11,AU[2]]])for(let i=0;i<20;i++){const a=i*Math.PI/10,b=(i+1.06)*Math.PI/10;K.add([P(r0,a),P(r1,a),P(r1,b),P(r0,b)],c)}
+      // торец: планка и два ригеля
+      const e=(h0,h1,t0,t1,x,c)=>D3.edge.push([[[R+x,h0,t0],[R+x,h1,t0],[R+x,h1,t1],[R+x,h0,t1]],c]);
+      e(y-42,y+42,-1.5,-9.5,.2,AU[0]);e(y-40,y+40,-2.2,-8.8,.3,AU[1]);
+      for(const[a,b]of[[9,24],[-24,-9]]){D3.edge.push([[[R,y+b,-3],[R+9,y+b,-3],[R+9,y+b,-8],[R,y+b,-8]],ST[2]],[[[R,y+a,-3],[R+9,y+a,-3],[R+9,y+b,-3],[R,y+b,-3]],ST[1]],[[[R,y+a,-8],[R+9,y+a,-8],[R+9,y+b,-8],[R,y+b,-8]],ST[0]]);e(y+a,y+b,-3,-8,9,'#c9ced3')}
+    }else{ // ответная часть замка и напольный шпингалет
+      K.box(R-30,R-2,y-40,y+40,2.4,15,2,FE,5);K.box(R-26,R-6,y-35,y+35,15,17,1.6,AU);
+      for(const[a,b]of[[8,25],[-25,-8]])K.box(R-20,R-6.5,y+a,y+b,17,17.2,.2,['#0d0805','#1d120a','#1d120a']);
+      const e=(h0,h1,t0,t1,x,c)=>D3.edge.push([[[R+x,h0,t0],[R+x,h1,t0],[R+x,h1,t1],[R+x,h0,t1]],c]);
+      e(y-42,y+42,-1.5,-9.5,.2,AU[0]);e(y-40,y+40,-2.2,-8.8,.3,AU[1]);e(y+8,y+25,-2.6,-8.4,.4,'#150c05');e(y-25,y-8,-2.6,-8.4,.4,'#150c05');
+    }
+  }
+  buildWall()
 };
+// Стена, арка и плита с надписью рисуются один раз в отдельные холсты, поэтому деталей много, а прокрутка лёгкая
+const WX={c:document.createElement('canvas'),key:'',X:0,Y:0},SL=document.createElement('canvas');
+const buildWall=()=>{
+  const d=Math.min(devicePixelRatio||1,2),X=W/2/s0+16,Y=gy/s0+16,key=[W,H,SP|0,s0.toFixed(3)].join();if(WX.key===key)return;
+  const q=Math.min(s0*d*1.35,3000/(2*X),2600/Y),c=WX.c,g=c.getContext('2d');Object.assign(WX,{key,X,Y});c.width=2*X*q;c.height=Y*q;
+  const px=x=>(x+X)*q,py=y=>(Y-y)*q,J=a=>(rnd()-.5)*2*a;seed(7);
+  const path=p=>{g.beginPath();p.forEach(([x,y])=>g.lineTo(px(x),py(y)));g.closePath()};
+  const inset=(p,e)=>{const n=p.length,o=[];for(let i=0;i<n;i++){const a=p[(i+n-1)%n],b=p[i],m=p[(i+1)%n],l1=Math.hypot(b[0]-a[0],b[1]-a[1])||1,l2=Math.hypot(m[0]-b[0],m[1]-b[1])||1,x1=-(b[1]-a[1])/l1,y1=(b[0]-a[0])/l1,x2=-(m[1]-b[1])/l2,y2=(m[0]-b[0])/l2,k=e/Math.max(.4,1+x1*x2+y1*y2);o.push([b[0]+(x1+x2)*k,b[1]+(y1+y2)*k])}return o};
+  // грани по кругу: свет сверху слева
+  const facet=(p,e,base,pow=1)=>{const r=inset(p,e);p.forEach((a,i)=>{const j=(i+1)%p.length,b=p[j],l=Math.hypot(b[0]-a[0],b[1]-a[1])||1,k=(-.55*(b[1]-a[1])-.8*(b[0]-a[0]))/l*pow;path([a,b,r[j],r[i]]);g.fillStyle=g.strokeStyle=ramp(base,k);g.lineWidth=.6;g.fill();g.stroke()});return r};
+  const ccw=p=>p.reduce((s,a,i)=>{const b=p[(i+1)%p.length];return s+a[0]*b[1]-b[0]*a[1]},0)<0?[...p].reverse():p;
+  const stoneM=c=>[mix(c,'#3a2208',.62),c,mix(c,'#fff6dc',.75)];
+  const face=(p,m)=>{const xs=p.map(a=>px(a[0])),ys=p.map(a=>py(a[1])),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),gr=g.createLinearGradient(x0,y0,x0+(x1-x0)*.5,y1);gr.addColorStop(0,ramp(m,.28));gr.addColorStop(.5,m[1]);gr.addColorStop(1,ramp(m,-.2));path(p);g.fillStyle=gr;g.fill()};
+  // грубый камень: гладкая кайма и выпуклая неровная середина, как в старой иерусалимской кладке
+  const rough=(x0,x1,y0,y1,c)=>{const m=stoneM(c),p=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];face(facet(p,1.6,m,.8),m);
+    const e=6.5,a=[],w=x1-x0-2*e,h=y1-y0-2*e,nx=Math.max(3,w/11|0),ny=3,u=x0+e,v=y0+e;
+    for(let i=0;i<nx;i++)a.push([u+w*i/nx+J(2),v+J(1.5)]);for(let i=0;i<ny;i++)a.push([u+w+J(1.5),v+h*i/ny+J(2)]);for(let i=nx;i>0;i--)a.push([u+w*i/nx+J(2),v+h+J(1.5)]);for(let i=ny;i>0;i--)a.push([u+J(1.5),v+h*i/ny+J(2)]);
+    g.save();g.shadowColor='rgba(50,28,6,.6)';g.shadowBlur=5*q;g.shadowOffsetX=2.2*q;g.shadowOffsetY=3*q;path(a);g.fillStyle=c;g.fill();g.restore();
+    const b=facet(a,3.6,m,1),t=facet(b,2.4,m,.45);face(t,[m[0],ramp(m,.12),m[2]]);
+    // сколы и ямки
+    for(let i=0;i<7;i++){const X0=u+4+rnd()*(w-8),Y0=v+4+rnd()*(h-8),r=.5+rnd()*1.5;g.fillStyle='rgba(70,42,14,.42)';g.beginPath();g.ellipse(px(X0),py(Y0),r*1.5*q,r*q,rnd()*3,0,7);g.fill();g.fillStyle='rgba(255,246,220,.45)';g.beginPath();g.ellipse(px(X0+.7),py(Y0-.9),r*1.3*q,r*.5*q,0,0,7);g.fill()}
+    if(rnd()<.3){let X0=u+rnd()*w,Y0=v+h;const L=[[X0,Y0]];for(let i=0;i<5;i++)L.push([X0+=J(5),Y0-=h/6]);for(const[o,s,l]of[[.8,'rgba(255,244,214,.5)',.8],[0,'rgba(60,34,10,.6)',.9]]){g.beginPath();L.forEach(([x,y])=>g.lineTo(px(x+o),py(y-o)));g.strokeStyle=s;g.lineWidth=l*q;g.stroke()}}};
+  const smooth=(p,c,e=2.6)=>{const m=stoneM(c);p=ccw(p);path(p);g.fillStyle='#5e4526';g.fill();const a=inset(p,.7);face(facet(a,e,m,1),m)};
+  g.fillStyle='#5a4326';g.fillRect(0,0,c.width,c.height);
+  const PAL=['#d9c6a2','#cfb990','#e2d2b1','#c9b187','#dccaa8','#d3bf98'];
+  for(let y=0,row=0;y<Y+50;y+=50,row++)for(let x=-X-rnd()*70;x<X+10;){const bw=74+rnd()*62;if(!(Math.max(Math.abs(x),Math.abs(x+bw))<R+30&&y<SP-50))rough(x+1.6,x+bw-1.6,y+1.6,y+48.4,PAL[rnd()*6|0]);x+=bw}
+  // арка: общая тень на стене, косяки, клинчатые камни, профиль
+  const A=r=>{g.beginPath();g.moveTo(px(-r),py(-9));g.lineTo(px(-r),py(SP));g.arc(px(0),py(SP),r*q,Math.PI,0);g.lineTo(px(r),py(-9))};
+  g.save();g.shadowColor='rgba(38,20,4,.75)';g.shadowBlur=16*q;g.shadowOffsetX=5*q;g.shadowOffsetY=7*q;A(R+52);g.fillStyle='#5e4526';g.fill();g.restore();
+  for(const s of[-1,1])for(let i=0;i<8;i++)smooth([[s*(R+9),i*SP/8],[s*(R+(i%2?53:47)),i*SP/8],[s*(R+(i%2?53:47)),(i+1)*SP/8],[s*(R+9),(i+1)*SP/8]],['#f0e3c4','#e8d8b4'][i%2]);
+  for(let i=0;i<13;i++){const a=Math.PI*i/13,b=Math.PI*(i+1)/13,p=(t,r)=>[r*Math.cos(t),SP+r*Math.sin(t)],o=R+49;if(i!==6)smooth([p(a,R+9),p(a,o),p((a+b)/2,o+.6),p(b,o),p(b,R+9)],i%2?'#e8d8b4':'#f1e4c6')}
+  // валик у самых дверей и карниз поверх арки
+  const roll=(r,w,m,f=A)=>{for(const[o,l,k]of[[0,1,-.85],[.05,.8,-.3],[.12,.55,.15],[.2,.28,.7],[.24,.1,1]]){f(r+w*o);g.strokeStyle=ramp(m,k);g.lineWidth=w*l*q;g.stroke()}},M=stoneM('#ead9b3');
+  roll(R+4.5,9,M);
+  const hood=r=>{g.beginPath();g.arc(px(0),py(SP),r*q,Math.PI,0)};g.save();g.shadowColor='rgba(38,20,4,.6)';g.shadowBlur=6*q;g.shadowOffsetY=4*q;hood(R+54);g.lineWidth=9*q;g.strokeStyle='#a98a58';g.stroke();g.restore();roll(R+54,9,M,hood);roll(R+48,3.4,M,hood);
+  // пята арки: выступающий профилированный камень
+  for(const s of[-1,1]){const u0=R+1,u1=R+61;for(const[h0,h1,o,c]of[[-13,-6,-5,'#dfcba0'],[-6,4,-1.5,'#ecdcb8'],[4,11,2,'#f6ebd0']]){g.save();g.shadowColor='rgba(38,20,4,.6)';g.shadowBlur=5*q;g.shadowOffsetY=4*q;smooth([[s*u0,SP+h0],[s*(u1+o),SP+h0],[s*(u1+o),SP+h1],[s*u0,SP+h1]],c,2.2);g.restore()}}
+  // замковый камень
+  {const k=(w0,w1,r0,r1)=>[[-w0,SP+r0],[w0,SP+r0],[w1,SP+r1],[-w1,SP+r1]];g.save();g.shadowColor='rgba(38,20,4,.75)';g.shadowBlur=7*q;g.shadowOffsetX=2*q;g.shadowOffsetY=4*q;smooth(k(16,25,R+1,R+61),'#f5e9cc',4);g.restore();const m=stoneM('#e9d8b2'),p=k(9.5,16,R+11,R+51);face(facet(p,2.2,m,-1),m)}
+  // зернистость и крупные пятна поверх всего камня
+  const noise=(n,a,b)=>{const t=document.createElement('canvas');t.width=t.height=n;const h=t.getContext('2d'),im=h.createImageData(n,n);for(let i=0;i<n*n;i++){const v=a+rnd()*(b-a);im.data.set([v,v*.985,v*.955,255],i*4)}h.putImageData(im,0,0);return t};
+  g.globalCompositeOperation='multiply';const n1=noise(192,218,255),ts=192*Math.max(1,q*.8);for(let y=0;y<c.height;y+=ts)for(let x=0;x<c.width;x+=ts)g.drawImage(n1,x,y,ts,ts);
+  g.imageSmoothingQuality='high';g.drawImage(noise(14,214,255),0,0,Math.max(c.width,c.height),Math.max(c.width,c.height));
+  // глубина: тень к краям и у пола
+  let v=g.createRadialGradient(px(0),py(SP*.62),R*1.35*q,px(0),py(SP*.62),Math.max(R*3.1,Math.min(X*1.15,R*5))*q);v.addColorStop(0,'#ffffff');v.addColorStop(.45,'#f4e8d6');v.addColorStop(1,'#a88f74');g.fillStyle=v;g.fillRect(0,0,c.width,c.height);
+  v=g.createLinearGradient(0,py(46),0,py(0));v.addColorStop(0,'#fff');v.addColorStop(1,'#8a6d4c');g.fillStyle=v;g.fillRect(0,py(46),c.width,46*q);
+  g.globalCompositeOperation='source-over'};
+// плита: каменная рама, тёмное бронзовое поле, золотые литые буквы
+const FS="Forum,'Times New Roman',serif";
+const buildSlab=(w,h)=>{
+  const k=Math.min(devicePixelRatio||1,2)*1.5,g=SL.getContext('2d');SL.width=w*k;SL.height=h*k;g.scale(k,k);
+  const fr=(e,a,b,l)=>{const q=(x0,y0,x1,y1,x2,y2,x3,y3,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.lineTo(x2,y2);g.lineTo(x3,y3);g.fill()},t=l;q(e,e,w-e,e,w-e-t,e+t,e+t,e+t,a);q(e,e,e+t,e+t,e+t,h-e-t,e,h-e,a);q(w-e,e,w-e,h-e,w-e-t,h-e-t,w-e-t,e+t,b);q(e,h-e,e+t,h-e-t,w-e-t,h-e-t,w-e,h-e,b)};
+  g.fillStyle='#3f2d17';g.fillRect(0,0,w,h);g.fillStyle='#d9c395';g.fillRect(2,2,w-4,h-4);fr(2,'#f6e8c4','#8d7044',2);fr(8,'#7a5d33','#f3e3bb',2);
+  let v=g.createLinearGradient(0,10,w*.4,h);v.addColorStop(0,'#3d2b1b');v.addColorStop(.5,'#2a1c11');v.addColorStop(1,'#1c120a');g.fillStyle=v;g.fillRect(10,10,w-20,h-20);
+  g.strokeStyle='#b98a2c';g.lineWidth=1.2;g.strokeRect(14.5,14.5,w-29,h-29);
+  for(const x of[20.5,w-20.5])for(const y of[20.5,h-20.5]){const r=g.createRadialGradient(x-1,y-1,.3,x,y,3.4);r.addColorStop(0,'#fff0b4');r.addColorStop(.5,'#c9992f');r.addColorStop(1,'#4d3208');g.fillStyle=r;g.beginPath();g.arc(x,y,3.2,0,7);g.fill()}
+  g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+  const word=(s,y,z,mx,sp=0)=>{g.font=z+'px '+FS;if('letterSpacing'in g)g.letterSpacing=sp+'px';const m=g.measureText(s).width;if(m>mx){z*=mx/m;g.font=z+'px '+FS}
+    g.fillStyle=g.strokeStyle='#080401';g.lineWidth=z*.09;g.strokeText(s,w/2+1,y+1.8);g.strokeStyle='#7a5618';g.lineWidth=z*.055;g.strokeText(s,w/2,y);const t=g.createLinearGradient(0,y-z*.45,0,y+z*.45);t.addColorStop(0,'#fff3c4');t.addColorStop(.5,'#eebf55');t.addColorStop(1,'#ffe39a');g.fillStyle=g.strokeStyle=t;g.lineWidth=z*.018;g.fillText(s,w/2,y);g.strokeText(s,w/2,y)};
+  const n=h-36,o=18;word('Ашдод, ха\u2011Оргим, 35',o+n*.12,n*.28,w*.74,.3);word('ДОБРО ПОЖАЛОВАТЬ',o+n*.51,n*.39,w*.84,1);word('Листайте вниз',o+n*.885,n*.26,w*.5,.5);
+  if('letterSpacing'in g)g.letterSpacing='0px';g.font=n*.26+'px '+FS;const tw=g.measureText('Листайте вниз').width/2+20,cy=o+n*.88;g.strokeStyle='#eebf55';g.lineWidth=2.2;for(const s of[-1,1]){const x=w/2+s*tw;g.beginPath();g.moveTo(x-6,cy-3.5);g.lineTo(x,cy+3.5);g.lineTo(x+6,cy-3.5);g.stroke()}
+};
+// плита лежит в перспективе: переносим строку за строкой
+const drawSlab=()=>{if(!PLQ||!SL.width)return;const[w,a,b]=PLQ,Y=z=>hy+EYE*f/(Z-z),y0=Y(a),y1=Z-b>NEAR?Math.min(H,Y(b)):H,st=1/Math.min(devicePixelRatio||1,2);
+  for(let y=Math.ceil(y0/st)*st;y<y1;y+=st){const z=Z-EYE*f/(y+st/2-hy),v=(z-a)/(b-a);if(v<0||v>=1)continue;const x=w*f/(Z-z);cx.drawImage(SL,0,Math.min(SL.height-1,v*SL.height),SL.width,1,W/2-x,y,2*x,st+.35)}};
+const drawFloor=()=>{const zs=[34,72,116,168,232,312,420,570,800,1100];seed(11);poly([[-1200,0,1],[1200,0,1],[1200,0,1300],[-1200,0,1300]],'#4a361d');
+  for(let i=0;i<zs.length-1;i++){const a=zs[i],b=zs[i+1];for(let x=-948-(i%2)*48;x<940;x+=96){const m=['#c4ad82','#b89f73','#cfb98f','#ae9569'][Math.floor(rnd()*4)],e=2.2,Q=(l,t,r,u)=>[[l,0,t],[r,0,t],[r,0,u],[l,0,u]];
+    poly(Q(x+1.3,a+1.3,x+94.7,b-1.3),mix(m,'#3a2208',.45));poly(Q(x+1.3,a+1.3,x+94.7-e,b-1.3-e*1.6),mix(m,'#fff3d2',.42));poly(Q(x+1.3+e,a+1.3+e,x+94.7-e,b-1.3-e*1.6),m)}}
+  const gy0=hy+EYE*f/Z,k=f/Z,g=cx.createLinearGradient(0,gy0,0,gy0+70*k);g.addColorStop(0,'rgba(40,22,5,.62)');g.addColorStop(1,'rgba(40,22,5,0)');cx.fillStyle=g;cx.fillRect(0,gy0,W,70*k);
+  const h=cx.createLinearGradient(0,0,W,0),s=W/k>700?.45:.28;h.addColorStop(0,`rgba(40,22,5,${s})`);h.addColorStop(.3,'rgba(40,22,5,0)');h.addColorStop(.7,'rgba(40,22,5,0)');h.addColorStop(1,`rgba(40,22,5,${s})`);cx.fillStyle=h;cx.fillRect(0,gy0,W,H-gy0);
+  // порог
+  poly([[-R-56,0,2],[R+56,0,2],[R+66,0,32],[-R-66,0,32]],'#dcc596');poly([[-R-56,0,2],[R+56,0,2],[R+58,0,8],[-R-58,0,8]],'#a78a5a');poly([[-R-65,0,29],[R+65,0,29],[R+66,0,33],[-R-66,0,33]],'#f7ebca');poly([[-R-66,0,33],[R+66,0,33],[R+66,0,39],[-R-66,0,39]],'#4a361d')};
+// толща стены внутри проёма
+const drawReveal=()=>{for(let i=0;i<arch.length-1;i++){const a=arch[i],b=arch[i+1],k=(a[0]+b[0])/2/R;poly([[...a,0],[...b,0],[...b,-D],[...a,-D]],mix('#6b5029','#d9c08e',i===0||i===arch.length-2?.45:.12+.25*Math.max(0,k)+(i%3?0:.06)))}};
 const leaf=(side,th)=>{
-  const c=Math.cos(th),s=Math.sin(th),at=([u,h],t)=>[side*(R-u*c+t*s),h,u*s+t*c],T=-11;
-  const front=-R*s+Z*c>0,near=front?0:T,far=front?T:0,out=front?.6:T-.6,face=(p,col)=>poly(p.map(q=>at(q,out)),col);
-  poly(LEAF.map(q=>at(q,far)),T0.line);
-  poly([at([R,0],0),at([R,SP+R],0),at([R,SP+R],T),at([R,0],T)],T0.wood[1]);
-  poly(LEAF.map(q=>at(q,near)),T0.line);
-  if(front)for(const[p,col]of DOOR)face(p,col);
-  else for(let i=0;i<6;i++){const a=i*R/6+1,b=a+R/6-2;face([[a,0],[b,0],[b,top(b)-2],[a,top(a)-2]],T0.wood[i%4])}
-  if(side>0&&front){poly([at([R,0],1),at([R-1.6,0],1),at([R-1.6,SP+R-2],1),at([R,SP+R-2],1)],'rgba(255,214,130,.55)')}
+  const c=Math.cos(th),s=Math.sin(th),at=([u,h],t)=>[side*(R-u*c+t*s),h,u*s+t*c],cu=R*c+Z*s,ct=Z*c-R*s,front=ct>0,D3=DOORS[side];
+  // грань видна, если её нормаль смотрит на камеру (камера в координатах створки: cu, EYE, ct)
+  const show=l=>{for(const[p,col,n]of l){if(n){const q=p[0];if(n[0]*(cu-q[0])+n[1]*(EYE-q[1])+n[2]*(ct-q[2])<=0)continue}poly(p.map(q=>at(q,q[2])),col)}};
+  if(th>.05){show(front?D3.back:D3.front);if(front)show(D3.lock)} // сначала то, что выступает с дальней стороны: ничего не пропадает рывком
+  poly(LEAF.map(q=>at(q,front?T:0)),T0.line);
+  if(cu>R){poly([at([R,0],3),at([R,SP+R],3),at([R,SP+R],T-2),at([R,0],T-2)],mix(T0.wood[1],'#f0b060',.18));show(D3.edge)}
+  poly(LEAF.map(q=>at(q,front?0:T)),T0.line);
+  show(front?D3.front:D3.back);if(!front)show(D3.lock);
+  const w=WORDS[side];if(front&&w){const n=Math.ceil(w.wu/2.2),y=(SP+R)*.545,pr=i=>{const u=R/2+4.5-side*(i/n-.5)*w.wu,q=at([u,0],4.2),k=f/(Z-q[2]);return[W/2+q[0]*k,k,q[2]]};
+    for(let i=0;i<n;i++){const a=pr(i),b=pr(i+1);if(Math.max(a[2],b[2])>Z-NEAR||b[0]<=a[0])continue;const k=(a[1]+b[1])/2;cx.drawImage(w.c,i*w.c.width/n,0,w.c.width/n,w.c.height,a[0],hy-(y+w.hu/2-EYE)*k,b[0]-a[0]+.4,w.hu*k)}}
 };
 const hole=pts=>{cx.globalCompositeOperation='destination-out';poly(pts,'#000');cx.globalCompositeOperation='source-over'};
 const draw=p=>{
-  const o=ease(seg(p,.02,.72)),go=seg(p,.35,.92)**1.3,th=o*2.05;
-  Z=Z0+(Z1-Z0)*go;f=s0*Z0;const y0=gy-EYE*s0;hy=y0+(H*.55-y0)*go;
+  const o=ease(seg(p,0,.46)),th=o*1.8;
+  Z=Z0*(Z1/Z0)**(seg(p,.02,.95)**2.8);const go=(Z0-Z)/(Z0-Z1);f=s0*Z0;const y0=gy-EYE*s0;hy=y0+(H*.55-y0)*go;
   cx.clearRect(0,0,W,H);
   if(go<1){
     cx.fillStyle=MORTAR;cx.fillRect(0,0,W,H);
-    for(const[q,col]of WALL)poly(flat(q,0),col);
-    poly(flat(arch,0),'#3b2c1c');
-    poly([[-700,0,1],[700,0,1],[700,0,Z0-30],[-700,0,Z0-30]],'#5d4c36');poly([[-R-50,0,2],[R+50,0,2],[R+62,0,34],[-R-62,0,34]],'#b89f74');
+    {const k=f/Z;cx.drawImage(WX.c,W/2-WX.X*k,hy-(WX.Y-EYE)*k,2*WX.X*k,WX.Y*k)}
+    poly(flat(arch,0),'#3b2c1c');drawReveal();drawFloor();drawSlab();
     const g=th<Math.PI/2?R*(1-Math.cos(th)):R;
-    if(g>.3){poly([[-g,0,-4],[g,0,-4],[g*2.3,0,Z0],[-g*2.3,0,Z0]],'#fff');hole(flat(arch,-D));hole([[-R,0,-D],[R,0,-D],[R,0,3],[-R,0,3]])}
+    if(g>.3){poly([[-g,0,-4],[g,0,-4],[g*3.1,0,1400],[-g*3.1,0,1400]],mix('#ffd98a','#ffffff',o));hole(flat(arch,-D));hole([[-R,0,-D],[R,0,-D],[R,0,3],[-R,0,3]]);const wa=.85*(1-seg(o,.1,.75));if(wa>0){const wc=`rgba(255,206,112,${wa})`;poly(flat(arch,-D),wc);poly([[-R,0,-D],[R,0,-D],[R,0,3],[-R,0,3]],wc)}}
     leaf(-1,th);leaf(1,th);
-    {const al=1-seg(p,.02,.25),k=f/Z,x=W/2;if(al>0){const gr=cx.createLinearGradient(x-16*k,0,x+16*k,0);gr.addColorStop(0,'rgba(255,196,90,0)');gr.addColorStop(.5,'rgba(255,212,130,'+.42*al+')');gr.addColorStop(1,'rgba(255,196,90,0)');cx.fillStyle=gr;cx.fillRect(x-16*k,hy-(SP+R-EYE)*k,32*k,(SP+R)*k)}}
-    const al=1-seg(p,.02,.09);if(al>0){const k=f/Z;cx.save();cx.globalAlpha=al;cx.translate(W/2,hy-((SP+R)*.545-EYE)*k);cx.scale(k*fs/100,k*fs/100);cx.font=FONT;cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle='rgba(0,0,0,.75)';cx.fillText('ВЕСТЬ СЛАВЫ',3,5);cx.strokeStyle=GOLD[0];cx.lineWidth=5;cx.strokeText('ВЕСТЬ СЛАВЫ',0,0);const tg=cx.createLinearGradient(0,-45,0,45);tg.addColorStop(0,GOLD[2]);tg.addColorStop(.55,GOLD[1]);tg.addColorStop(1,GOLD[2]);cx.fillStyle=tg;cx.fillText('ВЕСТЬ СЛАВЫ',0,0);cx.restore()}
+    {const al=1-seg(p,0,.07);if(al>0){const k=f/Z,x=W/2,yb=hy+EYE*k,yt=hy-(SP+R-EYE)*k;cx.save();cx.globalAlpha=al;cx.globalCompositeOperation='lighter';
+      for(const[w,a]of[[9,.2],[3.2,.38]]){const g=cx.createLinearGradient(x-w*k,0,x+w*k,0);g.addColorStop(0,'rgba(255,150,40,0)');g.addColorStop(.5,`rgba(255,170,60,${a})`);g.addColorStop(1,'rgba(255,150,40,0)');cx.fillStyle=g;cx.fillRect(x-w*k,yt,2*w*k,yb-yt)}
+      cx.globalCompositeOperation='source-over';const g=cx.createLinearGradient(0,yt,0,yb);g.addColorStop(0,'rgba(255,214,130,.35)');g.addColorStop(.35,'#ffe9b4');g.addColorStop(.75,'#fff3cf');g.addColorStop(1,'#ffdf98');cx.fillStyle=g;cx.fillRect(x-.65*k,yt,1.3*k,yb-yt);
+      cx.fillStyle='rgba(255,222,140,.9)';cx.fillRect(x-(R-1)*k,yb-1.1*k,2*(R-1)*k,1.5*k);
+      poly([[-R,0,2],[R,0,2],[R*.94,0,20],[-R*.94,0,20]],'rgba(255,190,80,.35)');poly([[-R,0,2],[R,0,2],[R*.9,0,42],[-R*.9,0,42]],'rgba(255,190,80,.2)');cx.restore()}}
+    
   }
   $('.in').style.transform=still?'':`scale(${.85+.15*go})`;
-  cv.style.opacity=1-seg(go,.25,.7);cv.style.pointerEvents=go>.7?'none':'auto';
+  cv.style.opacity=1-seg(go,.66,.97);cv.style.pointerEvents=go>.88?'none':'auto';
   document.documentElement.classList.toggle('gate',!still&&go<1&&!trip.closest('[hidden]'));
   $('#cue').style.opacity=1-seg(p,.02,.09)
 };
@@ -219,12 +345,13 @@ const goal=()=>still?.2:clamp(-trip.getBoundingClientRect().top/(trip.offsetHeig
 const step=()=>{raf=0;if(!W)return;const g=goal();cur+=(g-cur)*.22;cur=Math.min(g+.04,Math.max(g-.04,cur)); /* плавно, но без отставания */
   if(Math.abs(g-cur)<.0004)cur=g;draw(cur);if(cur!==g)raf=requestAnimationFrame(step)};
 const wake=()=>{if(!raf&&!trip.closest('[hidden]'))raf=requestAnimationFrame(step)};
+const probe=document.createElement('div');probe.style.cssText='position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';document.body.append(probe);
 const size=()=>{
   const st=cv.parentElement;if(!st.clientWidth)return;
   const bar=$('.draft').offsetHeight+$('header').offsetHeight;document.documentElement.style.setProperty('--top',bar+'px');
   W=st.clientWidth;H=st.clientHeight;const d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
-  s0=Math.min(W*.98/(2*R+68),H*.93/462);SP=Math.max(284,Math.min(430,H*.93/s0-R-46));s0=Math.min(s0,H*.93/(SP+R+46));gy=H*.97;shape();
-  cx.font=FONT;fs=2*R*.84/(cx.measureText('ВЕСТЬ СЛАВЫ').width/100);
+  const V=Math.min(H,probe.offsetHeight||H);gy=V-Math.max(146,V*.2);const A=gy*.985;s0=Math.min(W/(2*R*1.66),A/482);SP=Math.max(284,Math.min(430,A/s0-R-66));s0=Math.min(s0,A/(SP+R+66));{const f0=s0*Z0,h0=gy-EYE*s0,zz=y=>Z0-EYE*f0/(y-h0),a=zz(gy+40*s0),b=zz(V-6),hw=Math.min(W/2-6,250)*(Z0-b)/f0;PLQ=[hw,a,b];const h=V-6-gy-40*s0;buildSlab(2*Math.min(W/2-6,250),h*1.12)}shape();
+  cx.font=FONT;fs=R*.69/(Math.max(cx.measureText('ВЕСТЬ').width,cx.measureText('СЛАВЫ').width)/100);buildWords();
   // где остановить камеру: свет из проёма уже закрыл весь экран
   for(Z1=Z0;Z1>10;Z1-=4){const k=s0*Z0/(Z1+D),x=W/2/k,y=EYE+H*.55/k-SP;if(x<R&&(y<0||x*x+y*y<R*R))break}
   cur=goal();draw(cur)
@@ -233,7 +360,7 @@ const pick=k=>{T0=THEMES[k];document.documentElement.style.setProperty('--red',T
 for(const b of $$('.sw button'))b.onclick=()=>pick(b.dataset.k);
 addEventListener('scroll',wake,{passive:true});addEventListener('hashchange',()=>{if(trip.closest('[hidden]'))document.documentElement.classList.remove('gate');else size()});
 new ResizeObserver(size).observe(cv.parentElement);size();pick('oak');
-document.fonts?.load(FONT,'ВЕСТЬ СЛАВЫ').then(size).catch(()=>{});
+document.fonts?.load(FONT,'ВЕСТЬ СЛАВЫ').then(size).catch(()=>{});document.fonts?.load('30px Forum','ДОБРО вниз').then(size).catch(()=>{});
 
 }</script><script>{
 // Одна запись = одна строка. guest заполняется только для гостей
