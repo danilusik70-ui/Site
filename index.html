@@ -2,12 +2,12 @@
 <html lang="ru"><head><meta charset="utf-8"><title>Весть Славы, Ашдод</title><meta name="robots" content="noindex">
 <meta name="claude:search" content="Черновик сайта христианской мессианской общины «Весть Славы» в Ашдоде на русском языке. Четыре раздела: главная, о церкви, встречи и контакты. Посетитель узнаёт время встреч, ближайшую дату и адрес. При прокрутке нарисованные ворота открываются, и взгляд проходит сквозь них на сайт; дуб, камень, золото, янтарный, чёрный, белый, крупные узкие буквы; жёлтым отмечено то, что ещё нужно уточнить. Сайт церкви, church website.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Forum&family=Sofia+Sans:wght@400;700;800&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Suez+One&family=Sofia+Sans:wght@400;700;800&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap" rel="stylesheet">
 <style>
 /* Палитра одна для светлой и тёмной темы: это плакат */
 :root{color-scheme:light;--red:#e9a23b;--deep:#944a00;--ink:#17110f}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}.btn:active,nav a:active{opacity:.7}
-body{margin:0;background:#fff;color:var(--ink);font:18px/1.5 'Sofia Sans',Arial,sans-serif;overflow-x:clip}
+html{height:100%;overflow:hidden}body{height:100%;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;margin:0;background:#fff;color:var(--ink);font:18px/1.5 'Sofia Sans',Arial,sans-serif;overflow-x:hidden}
 h1,h2,h3,p,dl,dd,ul,blockquote{margin:0;padding:0}
 h1,h2,.big,.mt b,blockquote{font-family:'Sofia Sans Extra Condensed','Arial Narrow',sans-serif;font-weight:900;text-transform:uppercase;line-height:.88}
 h1{font-size:clamp(76px,13vw,184px);line-height:.82}h2{font-size:clamp(52px,7vw,96px)}h3{font-size:22px;line-height:1.25;font-weight:800}
@@ -34,8 +34,8 @@ blockquote{font-size:clamp(40px,5.6vw,80px);line-height:.95;max-width:17em}
 footer{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between;border-top:8px solid var(--red)}footer.p{padding-block:36px}
 header{position:sticky;top:0;z-index:5}.gate header{opacity:0;visibility:hidden}
 /* Вход через ворота: .trip задаёт длину прокрутки, .stage стоит на месте, сайт (.peek) лежит под холстом */
-.trip{height:300vh;margin-top:calc(-1*var(--top,100px))}
-.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#fff}
+.trip{height:170vh;height:170svh;margin-top:calc(-1*var(--top,100px))}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#fff}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%}
 .peek{position:absolute;inset:0;display:flex;flex-direction:column}
 .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 32px;padding:8px clamp(20px,5vw,72px)}
@@ -47,7 +47,7 @@ header{position:sticky;top:0;z-index:5}.gate header{opacity:0;visibility:hidden}
 @media(max-width:640px){.hero,.g2,.creed,.facts>div{grid-template-columns:minmax(0,1fr)}.hero>div{padding-bottom:0}.hero svg{max-width:340px;margin-top:24px}.mt{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.mt span{grid-column:1/-1}}
 </style><style>.sw{position:fixed;right:10px;bottom:10px;z-index:9;display:flex;gap:6px;background:#17110fdd;padding:6px}
 .sw button{min-height:44px;padding:0 14px;border:2px solid #c9992f;background:none;color:#fff;font:700 16px 'Sofia Sans',Arial,sans-serif;cursor:pointer}.sw button[aria-pressed=true]{background:#c9992f;color:#17110f}
-.cue{width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style><style>
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.ps{font-size:clamp(38px,min(11.6vw,7.6svh),84px);line-height:.95;max-width:13em;text-wrap:balance}.ref{margin-top:12px;font-weight:700;color:var(--deep)}.in .sub{margin-top:20px;font-size:clamp(19px,2vw,26px)}.in .row{margin-top:20px}.cue{width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style><style>
 .srm{border-top:8px solid var(--ink);padding:20px 0 28px;margin-top:20px;max-width:720px}
 .srm h3{font-size:26px}.srm .meta{font-weight:700;color:var(--deep)}
 .srm input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0}
@@ -66,12 +66,11 @@ header{position:sticky;top:0;z-index:5}.gate header{opacity:0;visibility:hidden}
 <main>
 <div data-view="home">
 <section class="trip" id="trip"><div class="stage">
-<div class="peek" id="peek"><div class="ink bar" aria-hidden="true"></div><div class="in"><h1>Двери открыты</h1><p class="sub">Церковь «Весть Славы» в&nbsp;Ашдоде<br>ха&#8209;Оргим,&nbsp;35</p><div class="row"><a class="btn k" href="#contacts">Как добраться</a></div></div></div>
+<div class="peek" id="peek"><div class="ink bar" aria-hidden="true"></div><div class="in"><h1 class="vh">Церковь «Весть Славы» в Ашдоде</h1><blockquote class="ps">Поднимите, врата, верхи ваши, и&nbsp;поднимитесь, двери вечные, и&nbsp;войдет Царь славы!</blockquote><p class="ref">Псалом 23:7</p><p class="sub">Церковь «Весть Славы» в&nbsp;Ашдоде<br>ха&#8209;Оргим,&nbsp;35</p><div class="row"><a class="btn k" href="#contacts">Как добраться</a></div></div></div>
 <canvas id="cv" role="img" aria-label="Закрытые массивные деревянные ворота в каменной арке. При прокрутке они открываются, за ними виден сайт"></canvas>
 <div class="cue" id="cue"><p><strong>Церковь в&nbsp;Ашдоде, ха&#8209;Оргим,&nbsp;35</strong><br>Листайте вниз</p></div></div></section>
 <section class="p"><div class="mt"><b>Суббота</b><b class="r">11:00</b><span>Собрание</span></div><div class="mt"><b>Среда</b><b class="r">18:00</b><span>Молитва</span></div><p class="next">Ближайшая встреча: <strong class="nx">по расписанию выше</strong></p></section>
 <section class="p" style="padding-top:0"><h2>Последняя проповедь</h2><div id="last"></div><div class="row"><a class="btn k" href="#sermons">Все проповеди</a></div></section>
-<section class="ink p"><blockquote>Поднимите, врата, верхи ваши, и&nbsp;поднимитесь, двери вечные, и&nbsp;войдет Царь славы!</blockquote><p style="margin-top:20px">Псалом 23:7</p></section>
 <section class="p g2"><div class="stack"><h2>Кто мы</h2><p class="lead">Мы поместная церковь в Ашдоде. Вместе с иерусалимской общиной «Царь Великой Славы» входим в движение «Кацир Рав», что значит «великая жатва».</p><a class="btn k" href="#about">О церкви</a></div><div class="photo"><strong>Место для фото общины</strong><span class="q">Нужна ваша фотография</span></div></section>
 </div>
 <div data-view="about"><style>.cr p{font-size:clamp(21px,2.4vw,28px);line-height:1.45;max-width:46em}.qa{border-top:2px solid var(--ink);padding:22px 0}.qa h3{font-size:24px;margin-bottom:8px}.qa p+p{margin-top:12px}.vs{border-left:5px solid var(--red);padding-left:14px}.vs span{display:block;font-size:16px;font-weight:700;color:var(--deep,var(--red))}</style><section class="red p"><h1 class="big">О церкви</h1></section><section class="p stack cr"><h2>Символ веры</h2><p>Веруем в Бога, Отца Всемогущего, Творца неба и земли.</p><p>И в Йешуа Машиаха, Единственного Его Сына, Господа нашего, Который был зачат Духом Святым, рождён девой Мирьям, страдал при Понтии Пилате, был распят, умер и погребён, сошёл в шеол, в третий день воскрес из мёртвых, восшёл на небеса и восседает одесную Бога, Отца Всемогущего, и оттуда придёт судить живых и мёртвых.</p><p>Веруем в Духа Святого, Руах ха-Кодеш, в святую вселенскую Церковь, общение святых, прощение грехов, воскресение тела и жизнь вечную.</p><ul id="creed" hidden></ul></section><section class="p" style="padding-top:0"><h2 style="margin-bottom:24px">Вопросы и ответы</h2><div class="qa"><h3>Иисус (Йешуа): человек, пророк или Бог?</h3><p><strong>Бог во плоти.</strong> Истинный Бог и истинный человек.</p><p class="vs">«В начале было Слово, и Слово было у Бога, и Слово было Бог… И Слово стало плотию, и обитало с нами»<span>Иоанна 1:1, 14</span></p><p class="vs">«Ибо в Нём обитает вся полнота Божества телесно»<span>Колоссянам 2:9</span></p><p class="vs">«Ибо младенец родился нам, Сын дан нам… и нарекут имя Ему: Чудный, Советник, Бог крепкий, Отец вечности, Князь мира»<span>Исаия 9:6</span></p></div><div class="qa"><h3>Кто такой Йешуа?</h3><p>Йешуа (<bdi lang="he" dir="rtl">ישוע</bdi>) это еврейское имя того, кого по-русски называют Иисусом. Оно означает «Спаситель». Мы верим, что Он Машиах (Мессия), обещанный в Писаниях Израиля, и Сын Божий.</p></div><div class="qa"><h3>Что значит «мессианская община»?</h3><p>Мы еврейская община, которая верит в Йешуа как в Мессию. Мы читаем и Танах, и Новый Завет.</p></div><div class="qa"><h3>Вы живёте по закону Моисея?</h3><p>Нет, мы не под законом. Мы спасены благодатью через веру, а не делами (Эфесянам 2:8–9; Римлянам 6:14). Тору мы читаем и чтим как Слово Божье.</p></div><div class="qa"><h3>Я не еврей. Мне можно прийти?</h3><p>Да. Мы рады каждому. В Мессии евреи и народы вместе (Эфесянам 2:14).</p></div><div class="qa"><h3>Когда и на каком языке встречи?</h3><p>В субботу в 11:00, в среду в 18:00 молитва. Встречи проходят на русском языке. Адрес: Ашдод, ха-Оргим, 35, 9-й этаж.</p></div><div class="qa"><h3>Нужно ли как-то готовиться к первому визиту?</h3><p>Нет, особой подготовки не нужно. Дресс-кода у нас нет. Встреча обычно длится около 2 часов. По субботам парковка всегда свободна.</p></div><div class="qa"><h3>Можно прийти с детьми?</h3><p>Да, и даже нужно! У нас есть отдельное детское служение.</p></div></section><section class="p g2" style="border-top:8px solid var(--ink)"><div class="photo"><strong>Место для фото пресвитера</strong><span class="q">Нужна фотография</span></div><div class="stack"><h2>Пресвитер Максим</h2><p class="lead">Ведёт общину «Весть Славы» в Ашдоде.</p><p><span class="q">Нужно дополнить: несколько слов о пресвитере и историю общины</span></p></div></section></div>
@@ -106,7 +105,7 @@ $('#creed').innerHTML=[['Бог Отец','Единый Бог, Творец в�
 const next=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Jerusalem',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,+x.value]));
 for(let i=0;i<8;i++){const d=new Date(Date.UTC(p.year,p.month-1,p.day+i)),h={6:11,3:18}[d.getUTCDay()];if(h&&(i||p.hour<h))return d.toLocaleDateString('ru',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'})+`, ${h}:00`}};
 const tick=()=>$$('.nx').forEach(e=>e.textContent=next());tick();setInterval(tick,60000);
-const show=()=>{const v=$$('[data-view]'),n=v.some(e=>e.dataset.view===location.hash.slice(1))?location.hash.slice(1):'home';v.forEach(e=>e.hidden=e.dataset.view!==n);$$('nav a').forEach(a=>a.hash==='#'+n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
+const show=()=>{const v=$$('[data-view]'),n=v.some(e=>e.dataset.view===location.hash.slice(1))?location.hash.slice(1):'home';v.forEach(e=>e.hidden=e.dataset.view!==n);$$('nav a').forEach(a=>a.hash==='#'+n?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));document.body.scrollTop=0};
 addEventListener('hashchange',show);show();
 $('#cp').onclick=async e=>{try{await navigator.clipboard.writeText('האורגים 35, אשדוד');e.target.textContent='Адрес скопирован'}catch{e.target.textContent='Не вышло, выделите адрес выше'}};
 
@@ -233,8 +232,9 @@ const build=()=>{
 };
 // Стена, арка и плита с надписью рисуются один раз в отдельные холсты, поэтому деталей много, а прокрутка лёгкая
 const WX={c:document.createElement('canvas'),key:'',X:0,Y:0},SL=document.createElement('canvas');
+let HF=0; // растёт, когда загрузился шрифт для иврита
 const buildWall=()=>{
-  const d=Math.min(devicePixelRatio||1,2),X=W/2/s0+16,Y=gy/s0+16,key=[W,H,SP|0,s0.toFixed(3)].join();if(WX.key===key)return;
+  const d=Math.min(devicePixelRatio||1,2),X=W/2/s0+16,Y=gy/s0+16,key=[W,H,SP|0,s0.toFixed(3),HF].join();if(WX.key===key)return;
   const q=Math.min(s0*d*1.35,3000/(2*X),2600/Y),c=WX.c,g=c.getContext('2d');Object.assign(WX,{key,X,Y});c.width=2*X*q;c.height=Y*q;
   const px=x=>(x+X)*q,py=y=>(Y-y)*q,J=a=>(rnd()-.5)*2*a;seed(7);
   const path=p=>{g.beginPath();p.forEach(([x,y])=>g.lineTo(px(x),py(y)));g.closePath()};
@@ -261,7 +261,10 @@ const buildWall=()=>{
   const A=r=>{g.beginPath();g.moveTo(px(-r),py(-9));g.lineTo(px(-r),py(SP));g.arc(px(0),py(SP),r*q,Math.PI,0);g.lineTo(px(r),py(-9))};
   g.save();g.shadowColor='rgba(38,20,4,.75)';g.shadowBlur=16*q;g.shadowOffsetX=5*q;g.shadowOffsetY=7*q;A(R+52);g.fillStyle='#5e4526';g.fill();g.restore();
   for(const s of[-1,1])for(let i=0;i<8;i++)smooth([[s*(R+9),i*SP/8],[s*(R+(i%2?53:47)),i*SP/8],[s*(R+(i%2?53:47)),(i+1)*SP/8],[s*(R+9),(i+1)*SP/8]],['#f0e3c4','#e8d8b4'][i%2]);
-  for(let i=0;i<13;i++){const a=Math.PI*i/13,b=Math.PI*(i+1)/13,p=(t,r)=>[r*Math.cos(t),SP+r*Math.sin(t)],o=R+49;if(i!==6)smooth([p(a,R+9),p(a,o),p((a+b)/2,o+.6),p(b,o),p(b,R+9)],i%2?'#e8d8b4':'#f1e4c6')}
+  // клинчатые камни: справа 6, слева 5, чтобы у каждой буквы был свой; читается справа налево
+  const LET=[],lo=.075,ky=.12,hs=Math.PI/2-ky-lo,vous=(a,b,A0,B0,ch,i)=>{const p=(t,r)=>[r*Math.cos(t),SP+r*Math.sin(t)],o=R+49;smooth([p(A0,R+9),p(A0,o),p((A0+B0)/2,o+.6),p(B0,o),p(B0,R+9)],i%2?'#e8d8b4':'#f1e4c6');LET.push([ch,(a+b)/2])};
+  [...'ברוכים'].forEach((ch,i)=>{const a=lo+hs*i/6,b=lo+hs*(i+1)/6;vous(a,b,i?a:0,b,ch,i)});
+  [...'הבאים'].forEach((ch,i)=>{const a=Math.PI/2+ky+hs*i/5,b=Math.PI/2+ky+hs*(i+1)/5;vous(a,b,a,i===4?Math.PI:b,ch,i+1)});
   // валик у самых дверей и карниз поверх арки
   const roll=(r,w,m,f=A)=>{for(const[o,l,k]of[[0,1,-.85],[.05,.8,-.3],[.12,.55,.15],[.2,.28,.7],[.24,.1,1]]){f(r+w*o);g.strokeStyle=ramp(m,k);g.lineWidth=w*l*q;g.stroke()}},M=stoneM('#ead9b3');
   roll(R+4.5,9,M);
@@ -277,7 +280,12 @@ const buildWall=()=>{
   // глубина: тень к краям и у пола
   let v=g.createRadialGradient(px(0),py(SP*.62),R*1.35*q,px(0),py(SP*.62),Math.max(R*3.1,Math.min(X*1.15,R*5))*q);v.addColorStop(0,'#ffffff');v.addColorStop(.45,'#f4e8d6');v.addColorStop(1,'#a88f74');g.fillStyle=v;g.fillRect(0,0,c.width,c.height);
   v=g.createLinearGradient(0,py(46),0,py(0));v.addColorStop(0,'#fff');v.addColorStop(1,'#8a6d4c');g.fillStyle=v;g.fillRect(0,py(46),c.width,46*q);
-  g.globalCompositeOperation='source-over'};
+  g.globalCompositeOperation='source-over';
+  // буквы врезаны в камень и позолочены
+  g.font="400 35px 'Suez One','Frank Ruhl Libre','Times New Roman',serif";g.textAlign='center';g.textBaseline='alphabetic';g.lineJoin='round';
+  for(const[ch,a]of LET){const r=R+28.6;g.save();g.translate(px(r*Math.cos(a)),py(SP+r*Math.sin(a)));g.rotate(Math.PI/2-a);g.scale(q,q);const y=10.6;
+    g.strokeStyle='rgba(255,248,226,.85)';g.lineWidth=3;g.strokeText(ch,.9,y+1.2);g.strokeStyle=g.fillStyle='#3a2208';g.lineWidth=3.4;g.strokeText(ch,-.2,y-.3);
+    const l=g.createLinearGradient(0,y-20,0,y+1);l.addColorStop(0,'#b9821f');l.addColorStop(.4,'#e6b344');l.addColorStop(1,'#ffe08a');g.fillStyle=l;g.fillText(ch,0,y);g.restore()}};
 // плита: каменная рама, тёмное бронзовое поле, золотые литые буквы
 const FS="Forum,'Times New Roman',serif";
 const buildSlab=(w,h)=>{
@@ -290,8 +298,8 @@ const buildSlab=(w,h)=>{
   g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
   const word=(s,y,z,mx,sp=0)=>{g.font=z+'px '+FS;if('letterSpacing'in g)g.letterSpacing=sp+'px';const m=g.measureText(s).width;if(m>mx){z*=mx/m;g.font=z+'px '+FS}
     g.fillStyle=g.strokeStyle='#080401';g.lineWidth=z*.09;g.strokeText(s,w/2+1,y+1.8);g.strokeStyle='#7a5618';g.lineWidth=z*.055;g.strokeText(s,w/2,y);const t=g.createLinearGradient(0,y-z*.45,0,y+z*.45);t.addColorStop(0,'#fff3c4');t.addColorStop(.5,'#eebf55');t.addColorStop(1,'#ffe39a');g.fillStyle=g.strokeStyle=t;g.lineWidth=z*.018;g.fillText(s,w/2,y);g.strokeText(s,w/2,y)};
-  const n=h-36,o=18;word('Ашдод, ха\u2011Оргим, 35',o+n*.12,n*.28,w*.74,.3);word('ДОБРО ПОЖАЛОВАТЬ',o+n*.51,n*.39,w*.84,1);word('Листайте вниз',o+n*.885,n*.26,w*.5,.5);
-  if('letterSpacing'in g)g.letterSpacing='0px';g.font=n*.26+'px '+FS;const tw=g.measureText('Листайте вниз').width/2+20,cy=o+n*.88;g.strokeStyle='#eebf55';g.lineWidth=2.2;for(const s of[-1,1]){const x=w/2+s*tw;g.beginPath();g.moveTo(x-6,cy-3.5);g.lineTo(x,cy+3.5);g.lineTo(x+6,cy-3.5);g.stroke()}
+  const z=Math.min((h-34)*.62,w*.115);word('Листайте вниз',h/2+1,z,w*.66,1);
+  if('letterSpacing'in g)g.letterSpacing='1px';g.font=z+'px '+FS;const tw=Math.min(w*.33,g.measureText('Листайте вниз').width/2)+z*.75,cy=h/2+1,c=z*.26;g.strokeStyle='#eebf55';g.lineWidth=z*.11;for(const s of[-1,1]){const x=w/2+s*tw;g.beginPath();g.moveTo(x-c,cy-c*.6);g.lineTo(x,cy+c*.6);g.lineTo(x+c,cy-c*.6);g.stroke()}
 };
 // плита лежит в перспективе: переносим строку за строкой
 const drawSlab=()=>{if(!PLQ||!SL.width)return;const[w,a,b]=PLQ,Y=z=>hy+EYE*f/(Z-z),y0=Y(a),y1=Z-b>NEAR?Math.min(H,Y(b)):H,st=1/Math.min(devicePixelRatio||1,2);
@@ -319,8 +327,8 @@ const leaf=(side,th)=>{
 };
 const hole=pts=>{cx.globalCompositeOperation='destination-out';poly(pts,'#000');cx.globalCompositeOperation='source-over'};
 const draw=p=>{
-  const o=ease(seg(p,0,.46)),th=o*1.8;
-  Z=Z0*(Z1/Z0)**(seg(p,.02,.95)**2.8);const go=(Z0-Z)/(Z0-Z1);f=s0*Z0;const y0=gy-EYE*s0;hy=y0+(H*.55-y0)*go;
+  const x=seg(p,0,.56),o=1-(1-x)**1.7,th=o*1.8;
+  Z=Z0*(Z1/Z0)**(seg(p,.56,.98)**1.35);const go=(Z0-Z)/(Z0-Z1);f=s0*Z0;const y0=gy-EYE*s0;hy=y0+(H*.55-y0)*go;
   cx.clearRect(0,0,W,H);
   if(go<1){
     cx.fillStyle=MORTAR;cx.fillRect(0,0,W,H);
@@ -342,7 +350,7 @@ const draw=p=>{
   $('#cue').style.opacity=1-seg(p,.02,.09)
 };
 const goal=()=>still?.2:clamp(-trip.getBoundingClientRect().top/(trip.offsetHeight-H||1));
-const step=()=>{raf=0;if(!W)return;const g=goal();cur+=(g-cur)*.22;cur=Math.min(g+.04,Math.max(g-.04,cur)); /* плавно, но без отставания */
+const step=()=>{raf=0;if(!W)return;const g=goal();cur+=(g-cur)*.3;cur=Math.min(g+.12,Math.max(g-.12,cur)); /* плавно, но без отставания */
   if(Math.abs(g-cur)<.0004)cur=g;draw(cur);if(cur!==g)raf=requestAnimationFrame(step)};
 const wake=()=>{if(!raf&&!trip.closest('[hidden]'))raf=requestAnimationFrame(step)};
 const probe=document.createElement('div');probe.style.cssText='position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';document.body.append(probe);
@@ -350,7 +358,7 @@ const size=()=>{
   const st=cv.parentElement;if(!st.clientWidth)return;
   const bar=$('.draft').offsetHeight+$('header').offsetHeight;document.documentElement.style.setProperty('--top',bar+'px');
   W=st.clientWidth;H=st.clientHeight;const d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
-  const V=Math.min(H,probe.offsetHeight||H);gy=V-Math.max(146,V*.2);const A=gy*.985;s0=Math.min(W/(2*R*1.66),A/482);SP=Math.max(284,Math.min(430,A/s0-R-66));s0=Math.min(s0,A/(SP+R+66));{const f0=s0*Z0,h0=gy-EYE*s0,zz=y=>Z0-EYE*f0/(y-h0),a=zz(gy+40*s0),b=zz(V-6),hw=Math.min(W/2-6,250)*(Z0-b)/f0;PLQ=[hw,a,b];const h=V-6-gy-40*s0;buildSlab(2*Math.min(W/2-6,250),h*1.12)}shape();
+  const V=Math.min(H,probe.offsetHeight||H);gy=V-Math.max(118,V*.165);const A=gy*.985;s0=Math.min(W/(2*R*1.66),A/482);SP=Math.max(284,Math.min(430,A/s0-R-66));s0=Math.min(s0,A/(SP+R+66));{const f0=s0*Z0,h0=gy-EYE*s0,zz=y=>Z0-EYE*f0/(y-h0),a=zz(gy+40*s0),b=zz(V-6),hw=Math.min(W/2-6,250)*(Z0-b)/f0;PLQ=[hw,a,b];const h=V-6-gy-40*s0;buildSlab(2*Math.min(W/2-6,250),h*1.12)}shape();
   cx.font=FONT;fs=R*.69/(Math.max(cx.measureText('ВЕСТЬ').width,cx.measureText('СЛАВЫ').width)/100);buildWords();
   // где остановить камеру: свет из проёма уже закрыл весь экран
   for(Z1=Z0;Z1>10;Z1-=4){const k=s0*Z0/(Z1+D),x=W/2/k,y=EYE+H*.55/k-SP;if(x<R&&(y<0||x*x+y*y<R*R))break}
@@ -358,9 +366,11 @@ const size=()=>{
 };
 const pick=k=>{T0=THEMES[k];document.documentElement.style.setProperty('--red',T0.site);for(const b of $$('.sw button'))b.setAttribute('aria-pressed',b.dataset.k===k);if(W){build();draw(cur)}};
 for(const b of $$('.sw button'))b.onclick=()=>pick(b.dataset.k);
-addEventListener('scroll',wake,{passive:true});addEventListener('hashchange',()=>{if(trip.closest('[hidden]'))document.documentElement.classList.remove('gate');else size()});
+document.body.addEventListener('scroll',wake,{passive:true});
+// прокрутка с клавиатуры: страница крутится внутри body
+addEventListener('keydown',e=>{if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('input,button,a,summary,textarea,select')&&e.key===' '||e.target.matches('input,textarea,select'))return;const b=document.body,h=b.clientHeight*.85,d={PageDown:h,PageUp:-h,' ':e.shiftKey?-h:h,ArrowDown:60,ArrowUp:-60,Home:-1e6,End:1e6}[e.key];if(d){e.preventDefault();b.scrollBy({top:d,behavior:Math.abs(d)>1e5?'auto':'smooth'})}});addEventListener('hashchange',()=>{if(trip.closest('[hidden]'))document.documentElement.classList.remove('gate');else size()});
 new ResizeObserver(size).observe(cv.parentElement);size();pick('oak');
-document.fonts?.load(FONT,'ВЕСТЬ СЛАВЫ').then(size).catch(()=>{});document.fonts?.load('30px Forum','ДОБРО вниз').then(size).catch(()=>{});
+document.fonts?.load(FONT,'ВЕСТЬ СЛАВЫ').then(size).catch(()=>{});document.fonts?.load('30px Forum','Листайте вниз').then(size).catch(()=>{});document.fonts?.load("31px 'Suez One'",'ברוכים הבאים').then(()=>{HF++;size()}).catch(()=>{});
 
 }</script><script>{
 // Одна запись = одна строка. guest заполняется только для гостей
